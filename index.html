@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engagements Hub — Industry Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* Category color map applied via inline --card-color */
+    .hero-stat { display: inline-block; background: rgba(255,255,255,0.15); border-radius: 8px; padding: 0.5rem 1.2rem; margin: 0.3rem; font-size: 1rem; }
+    .hero-stat strong { display: block; font-size: 1.6rem; font-weight: 800; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <a href="index.html" class="brand">⚡ <span>Engagements</span> Hub</a>
+  <div class="breadcrumb">
+    <span class="current">All Industries</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <h1>Industry Engagement Portfolio</h1>
+  <p>Browse all active engagements organized by industry vertical. Click any industry card to explore projects and live demos.</p>
+  <div>
+    <div class="hero-stat"><strong>55</strong> Industries</div>
+    <div class="hero-stat"><strong>165+</strong> Demo Projects</div>
+    <div class="hero-stat"><strong>12</strong> Sector Groups</div>
+  </div>
+</header>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="search-wrap">
+    <span class="icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search industries or projects…">
+  </div>
+  <div class="filter-tags">
+    <span class="filter-tag active" data-category="all">All</span>
+    <span class="filter-tag" data-category="energy">⚡ Energy</span>
+    <span class="filter-tag" data-category="finance">💰 Finance</span>
+    <span class="filter-tag" data-category="industry">🏭 Industry</span>
+    <span class="filter-tag" data-category="tech">💻 Technology</span>
+    <span class="filter-tag" data-category="health">🏥 Health</span>
+    <span class="filter-tag" data-category="transport">🚚 Transport</span>
+    <span class="filter-tag" data-category="services">🏢 Services</span>
+  </div>
+</div>
+
+<div class="stats-bar">
+  Showing <strong id="visibleCount">55</strong> of 55 industries
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="page-content">
+
+  <!-- ENERGY & RESOURCES -->
+  <div class="section-title">⚡ Energy &amp; Resources <span class="count">8</span></div>
+  <div class="card-grid" style="margin-bottom:2rem">
+
+    <a href="energy/index.html" class="card" data-searchable data-category="energy" style="--card-color:#f59e0b">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">Energy</div>
+      <div class="card-desc">Power generation, grid analytics, energy storage and smart metering engagements.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="oil-gas/index.html" class="card" data-searchable data-category="energy" style="--card-color:#78350f">
+      <div class="card-icon">🛢️</div>
+      <div class="card-title">Oil &amp; Gas</div>
+      <div class="card-desc">Upstream exploration, pipeline monitoring, refinery operations and trading analytics.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="renewable-energy/index.html" class="card" data-searchable data-category="energy" style="--card-color:#16a34a">
+      <div class="card-icon">☀️</div>
+      <div class="card-title">Renewable Energy</div>
+      <div class="card-desc">Solar, wind, hydro and geothermal project analytics and performance dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="nuclear-energy/index.html" class="card" data-searchable data-category="energy" style="--card-color:#7c3aed">
+      <div class="card-icon">☢️</div>
+      <div class="card-title">Nuclear Energy</div>
+      <div class="card-desc">Plant operations, reactor safety monitoring, power output and compliance dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="natural-resources/index.html" class="card" data-searchable data-category="energy" style="--card-color:#065f46">
+      <div class="card-icon">🌎</div>
+      <div class="card-title">Natural Resources</div>
+      <div class="card-desc">Resource mapping, extraction analytics and environmental impact monitoring.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="mining/index.html" class="card" data-searchable data-category="energy" style="--card-color:#92400e">
+      <div class="card-icon">⛏️</div>
+      <div class="card-title">Mining</div>
+      <div class="card-desc">Production analytics, equipment health monitoring and safety compliance dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="utilities/index.html" class="card" data-searchable data-category="energy" style="--card-color:#1d4ed8">
+      <div class="card-icon">🔌</div>
+      <div class="card-title">Utilities</div>
+      <div class="card-desc">Grid performance, water/gas distribution, service operations and outage management.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="water-management/index.html" class="card" data-searchable data-category="energy" style="--card-color:#0891b2">
+      <div class="card-icon">💧</div>
+      <div class="card-title">Water Management</div>
+      <div class="card-desc">Treatment analytics, distribution network monitoring and water quality dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- FINANCE -->
+  <div class="section-title">💰 Finance &amp; Banking <span class="count">7</span></div>
+  <div class="card-grid" style="margin-bottom:2rem">
+
+    <a href="financials/index.html" class="card" data-searchable data-category="finance" style="--card-color:#1d4ed8">
+      <div class="card-icon">📈</div>
+      <div class="card-title">Financials</div>
+      <div class="card-desc">Portfolio analysis, risk management, market trends and financial reporting.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="banking/index.html" class="card" data-searchable data-category="finance" style="--card-color:#1e40af">
+      <div class="card-icon">🏦</div>
+      <div class="card-title">Banking</div>
+      <div class="card-desc">Loan portfolio management, transaction monitoring and branch performance analytics.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="bitcoin-crypto/index.html" class="card" data-searchable data-category="finance" style="--card-color:#f59e0b">
+      <div class="card-icon">₿</div>
+      <div class="card-title">Bitcoin &amp; Crypto</div>
+      <div class="card-desc">Crypto portfolio tracking, blockchain analytics and DeFi protocol dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="insurance/index.html" class="card" data-searchable data-category="finance" style="--card-color:#0369a1">
+      <div class="card-icon">🛡️</div>
+      <div class="card-title">Insurance</div>
+      <div class="card-desc">Claims analytics, risk assessment, underwriting and policy management dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="private-equity/index.html" class="card" data-searchable data-category="finance" style="--card-color:#4f46e5">
+      <div class="card-icon">💼</div>
+      <div class="card-title">Private Equity</div>
+      <div class="card-desc">Portfolio company performance, deal flow tracking and fund analytics.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="retail-banking/index.html" class="card" data-searchable data-category="finance" style="--card-color:#2563eb">
+      <div class="card-icon">🏧</div>
+      <div class="card-title">Retail Banking</div>
+      <div class="card-desc">Account analytics, branch network performance and digital banking metrics.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="venture-capital/index.html" class="card" data-searchable data-category="finance" style="--card-color:#7c3aed">
+      <div class="card-icon">🚀</div>
+      <div class="card-title">Venture Capital</div>
+      <div class="card-desc">Portfolio analytics, deal pipeline management and market intelligence dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="wealth-management/index.html" class="card" data-searchable data-category="finance" style="--card-color:#be185d">
+      <div class="card-icon">💎</div>
+      <div class="card-title">Wealth Management</div>
+      <div class="card-desc">Client portfolio dashboards, asset allocation and performance analytics.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- INDUSTRY & MANUFACTURING -->
+  <div class="section-title">🏭 Industry &amp; Manufacturing <span class="count">7</span></div>
+  <div class="card-grid" style="margin-bottom:2rem">
+
+    <a href="manufacturing/index.html" class="card" data-searchable data-category="industry" style="--card-color:#b45309">
+      <div class="card-icon">🏭</div>
+      <div class="card-title">Manufacturing</div>
+      <div class="card-desc">Quality control, production scheduling, OEE monitoring and supply chain operations.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="automotive/index.html" class="card" data-searchable data-category="industry" style="--card-color:#dc2626">
+      <div class="card-icon">🚗</div>
+      <div class="card-title">Automotive</div>
+      <div class="card-desc">Vehicle performance analytics, EV battery dashboards and factory floor monitoring.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="aerospace-defense/index.html" class="card" data-searchable data-category="industry" style="--card-color:#1e3a5f">
+      <div class="card-icon">✈️</div>
+      <div class="card-title">Aerospace &amp; Defense</div>
+      <div class="card-desc">Mission planning, aircraft maintenance tracking and defense operations analytics.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="chemicals/index.html" class="card" data-searchable data-category="industry" style="--card-color:#065f46">
+      <div class="card-icon">🧪</div>
+      <div class="card-title">Chemicals</div>
+      <div class="card-desc">Process optimization, safety compliance, production analytics and quality management.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="construction/index.html" class="card" data-searchable data-category="industry" style="--card-color:#d97706">
+      <div class="card-icon">🏗️</div>
+      <div class="card-title">Construction</div>
+      <div class="card-desc">Project management, cost tracking, resource planning and safety dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="agriculture/index.html" class="card" data-searchable data-category="industry" style="--card-color:#4d7c0f">
+      <div class="card-icon">🌾</div>
+      <div class="card-title">Agriculture</div>
+      <div class="card-desc">Crop yield analysis, irrigation management, precision farming and weather analytics.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="defense-security/index.html" class="card" data-searchable data-category="industry" style="--card-color:#1f2937">
+      <div class="card-icon">🛡️</div>
+      <div class="card-title">Defense &amp; Security</div>
+      <div class="card-desc">Intelligence dashboards, asset tracking, operations center analytics and threat monitoring.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- TECHNOLOGY -->
+  <div class="section-title">💻 Technology &amp; Digital <span class="count">7</span></div>
+  <div class="card-grid" style="margin-bottom:2rem">
+
+    <a href="technology/index.html" class="card" data-searchable data-category="tech" style="--card-color:#6366f1">
+      <div class="card-icon">💻</div>
+      <div class="card-title">Technology</div>
+      <div class="card-desc">DevOps pipelines, cloud cost analytics, software delivery metrics and platform dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="telecommunications/index.html" class="card" data-searchable data-category="tech" style="--card-color:#0891b2">
+      <div class="card-icon">📡</div>
+      <div class="card-title">Telecommunications</div>
+      <div class="card-desc">Network performance, customer churn analysis, bandwidth and 5G rollout analytics.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="cybersecurity/index.html" class="card" data-searchable data-category="tech" style="--card-color:#dc2626">
+      <div class="card-icon">🔐</div>
+      <div class="card-title">Cybersecurity</div>
+      <div class="card-desc">Threat dashboard, incident response metrics, vulnerability management and SOC analytics.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="e-commerce/index.html" class="card" data-searchable data-category="tech" style="--card-color:#f59e0b">
+      <div class="card-icon">🛒</div>
+      <div class="card-title">E-Commerce</div>
+      <div class="card-desc">Sales analytics, customer journey mapping, conversion funnel and retention dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="gaming/index.html" class="card" data-searchable data-category="tech" style="--card-color:#7c3aed">
+      <div class="card-icon">🎮</div>
+      <div class="card-title">Gaming</div>
+      <div class="card-desc">Player analytics, live-ops revenue dashboard, game performance and engagement metrics.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="social-media/index.html" class="card" data-searchable data-category="tech" style="--card-color:#ec4899">
+      <div class="card-icon">📱</div>
+      <div class="card-title">Social Media</div>
+      <div class="card-desc">Engagement analytics, content performance, audience growth and influencer metrics.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="space-technology/index.html" class="card" data-searchable data-category="tech" style="--card-color:#1e1b4b">
+      <div class="card-icon">🛸</div>
+      <div class="card-title">Space Technology</div>
+      <div class="card-desc">Mission analytics, satellite tracking, launch operations and telemetry dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- HEALTH & LIFE SCIENCES -->
+  <div class="section-title">🏥 Health &amp; Life Sciences <span class="count">4</span></div>
+  <div class="card-grid" style="margin-bottom:2rem">
+
+    <a href="healthcare/index.html" class="card" data-searchable data-category="health" style="--card-color:#0f766e">
+      <div class="card-icon">🏥</div>
+      <div class="card-title">Healthcare</div>
+      <div class="card-desc">Patient analytics, clinical trial monitoring, hospital operations and population health.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="biotechnology/index.html" class="card" data-searchable data-category="health" style="--card-color:#16a34a">
+      <div class="card-icon">🧬</div>
+      <div class="card-title">Biotechnology</div>
+      <div class="card-desc">Gene analysis, drug discovery pipelines, lab operations and biomarker dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="pharmaceuticals/index.html" class="card" data-searchable data-category="health" style="--card-color:#0369a1">
+      <div class="card-icon">💊</div>
+      <div class="card-title">Pharmaceuticals</div>
+      <div class="card-desc">Drug pipeline analytics, clinical data management, regulatory compliance and sales.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="healthcare-it/index.html" class="card" data-searchable data-category="health" style="--card-color:#0891b2">
+      <div class="card-icon">🖥️</div>
+      <div class="card-title">Healthcare IT</div>
+      <div class="card-desc">EHR analytics, interoperability metrics, digital health adoption and patient portal dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- TRANSPORT & LOGISTICS -->
+  <div class="section-title">🚚 Transportation &amp; Logistics <span class="count">4</span></div>
+  <div class="card-grid" style="margin-bottom:2rem">
+
+    <a href="transportation/index.html" class="card" data-searchable data-category="transport" style="--card-color:#1d4ed8">
+      <div class="card-icon">🚚</div>
+      <div class="card-title">Transportation</div>
+      <div class="card-desc">Fleet management, route optimization, logistics hub analytics and delivery tracking.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="logistics/index.html" class="card" data-searchable data-category="transport" style="--card-color:#b45309">
+      <div class="card-icon">📦</div>
+      <div class="card-title">Logistics</div>
+      <div class="card-desc">Warehouse analytics, last-mile delivery, inventory management and carrier performance.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="maritime/index.html" class="card" data-searchable data-category="transport" style="--card-color:#075985">
+      <div class="card-icon">🚢</div>
+      <div class="card-title">Maritime</div>
+      <div class="card-desc">Fleet tracking, port operations, cargo analytics and vessel performance dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="supply-chain/index.html" class="card" data-searchable data-category="transport" style="--card-color:#065f46">
+      <div class="card-icon">🔗</div>
+      <div class="card-title">Supply Chain</div>
+      <div class="card-desc">Procurement analytics, demand planning, supplier risk and inventory optimization.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- SERVICES -->
+  <div class="section-title">🏢 Professional &amp; Business Services <span class="count">9</span></div>
+  <div class="card-grid" style="margin-bottom:2rem">
+
+    <a href="retail/index.html" class="card" data-searchable data-category="services" style="--card-color:#ea580c">
+      <div class="card-icon">🛍️</div>
+      <div class="card-title">Retail</div>
+      <div class="card-desc">Sales dashboard, inventory management, customer insights and store performance analytics.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="real-estate/index.html" class="card" data-searchable data-category="services" style="--card-color:#be185d">
+      <div class="card-icon">🏠</div>
+      <div class="card-title">Real Estate</div>
+      <div class="card-desc">Property analytics, market trend dashboards, portfolio management and valuation tools.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="human-resources/index.html" class="card" data-searchable data-category="services" style="--card-color:#7c3aed">
+      <div class="card-icon">👥</div>
+      <div class="card-title">Human Resources</div>
+      <div class="card-desc">Workforce analytics, talent pipeline tracking, HR operations and retention dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="education/index.html" class="card" data-searchable data-category="services" style="--card-color:#1d4ed8">
+      <div class="card-icon">🎓</div>
+      <div class="card-title">Education</div>
+      <div class="card-desc">Student performance analytics, course metrics, campus operations and enrollment dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="government/index.html" class="card" data-searchable data-category="services" style="--card-color:#374151">
+      <div class="card-icon">🏛️</div>
+      <div class="card-title">Government</div>
+      <div class="card-desc">Budget analytics, public service delivery metrics, policy dashboard and citizen analytics.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="legal-services/index.html" class="card" data-searchable data-category="services" style="--card-color:#1e40af">
+      <div class="card-icon">⚖️</div>
+      <div class="card-title">Legal Services</div>
+      <div class="card-desc">Case management analytics, billing performance, compliance tracking and matter dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="media/index.html" class="card" data-searchable data-category="services" style="--card-color:#db2777">
+      <div class="card-icon">🎬</div>
+      <div class="card-title">Media</div>
+      <div class="card-desc">Content performance analytics, audience measurement, ad revenue and subscription metrics.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="entertainment/index.html" class="card" data-searchable data-category="services" style="--card-color:#7c3aed">
+      <div class="card-icon">🎭</div>
+      <div class="card-title">Entertainment</div>
+      <div class="card-desc">Content analytics, audience insights, revenue streams and talent management dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="hospitality-tourism/index.html" class="card" data-searchable data-category="services" style="--card-color:#0891b2">
+      <div class="card-icon">🏨</div>
+      <div class="card-title">Hospitality &amp; Tourism</div>
+      <div class="card-desc">Hotel occupancy analytics, guest experience metrics, revenue management and bookings.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- PUBLIC & SMART INFRASTRUCTURE -->
+  <div class="section-title">🌆 Public Sector &amp; Smart Infrastructure <span class="count">5</span></div>
+  <div class="card-grid" style="margin-bottom:2rem">
+
+    <a href="smart-cities/index.html" class="card" data-searchable data-category="services" style="--card-color:#0f766e">
+      <div class="card-icon">🌆</div>
+      <div class="card-title">Smart Cities</div>
+      <div class="card-desc">Traffic analytics, IoT sensor dashboards, urban planning and citizen engagement metrics.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="infrastructure/index.html" class="card" data-searchable data-category="services" style="--card-color:#374151">
+      <div class="card-icon">🏗️</div>
+      <div class="card-title">Infrastructure</div>
+      <div class="card-desc">Asset management, maintenance planning, performance monitoring and capital planning dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="public-sector/index.html" class="card" data-searchable data-category="services" style="--card-color:#1e40af">
+      <div class="card-icon">🏛️</div>
+      <div class="card-title">Public Sector</div>
+      <div class="card-desc">Service delivery metrics, budget management, procurement analytics and citizen dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="environmental-services/index.html" class="card" data-searchable data-category="services" style="--card-color:#16a34a">
+      <div class="card-icon">🌿</div>
+      <div class="card-title">Environmental Services</div>
+      <div class="card-desc">Emissions tracking, waste analytics, ESG compliance and sustainability reporting.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="waste-management/index.html" class="card" data-searchable data-category="services" style="--card-color:#4d7c0f">
+      <div class="card-icon">♻️</div>
+      <div class="card-title">Waste Management</div>
+      <div class="card-desc">Collection route analytics, recycling performance, fleet management and compliance.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- CONSUMER & FOOD -->
+  <div class="section-title">🛍️ Consumer &amp; Food <span class="count">3</span></div>
+  <div class="card-grid" style="margin-bottom:2rem">
+
+    <a href="consumer-goods/index.html" class="card" data-searchable data-category="services" style="--card-color:#ea580c">
+      <div class="card-icon">📦</div>
+      <div class="card-title">Consumer Goods</div>
+      <div class="card-desc">Brand analytics, product launch performance, retail distribution and market share dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="food-beverage/index.html" class="card" data-searchable data-category="services" style="--card-color:#16a34a">
+      <div class="card-icon">🍽️</div>
+      <div class="card-title">Food &amp; Beverage</div>
+      <div class="card-desc">Supply chain analytics, quality control, distribution tracking and consumer trend dashboards.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="research-development/index.html" class="card" data-searchable data-category="tech" style="--card-color:#6366f1">
+      <div class="card-icon">🔬</div>
+      <div class="card-title">Research &amp; Development</div>
+      <div class="card-desc">Project portfolio dashboards, innovation metrics, IP analytics and R&D investment tracking.</div>
+      <div class="card-meta">
+        <span class="card-badge">3 demos</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div id="emptyState" class="empty-state hidden">
+    <div style="font-size:3rem;margin-bottom:0.5rem">🔍</div>
+    No industries match your search. Try a different term or filter.
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  Engagements Hub &copy; 2024 &mdash; Industry Portfolio Navigator &mdash; 55 Industries &bull; 165+ Demo Projects
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
