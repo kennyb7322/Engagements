@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Principal Technical Program Manager (Enterprise Transformation, Content Supply Chain &amp; AI Innovation) — role crosswalk, program operating model, governance, content supply chain map, AI patterns for delivery and first 90 days. Kenneth P. Barnes.">
+<meta name="author" content="Kenneth P. Barnes · UCS Solutions">
+<title>Principal TPM · Enterprise Transformation, Content Supply Chain &amp; AI Innovation · Command Center v1</title>
+<script>
+/* no-flash theme bootstrap */
+(function () {
+  try {
+    var t = localStorage.getItem('ucs-tpm-cc-theme');
+    if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+  } catch (e) { /* storage unavailable: keep default dark */ }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* UCS Command Center — glassmorphism tokens (dark default, light toggle) */
+:root, :root[data-theme="dark"] {
+  --bg-deep: #060a14;
+  --bg-grad-a: #0b1730;
+  --bg-grad-b: #101a3a;
+  --bg-elevated: rgba(255, 255, 255, 0.055);
+  --bg-elevated-2: rgba(255, 255, 255, 0.09);
+  --bg-solid: #0d1528;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text: #e8eefb;
+  --text-dim: #a9b6d3;
+  --text-faint: #7f8db0;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --accent-3: #34d399;
+  --warn: #fbbf24;
+  --crit: #fb7185;
+  --ok: #34d399;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --glow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 10px 40px rgba(56, 189, 248, 0.12);
+  --code-bg: rgba(2, 6, 18, 0.72);
+  --orb-a: rgba(56, 189, 248, 0.22);
+  --orb-b: rgba(167, 139, 250, 0.2);
+  --orb-c: rgba(52, 211, 153, 0.13);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg-deep: #eef3fa;
+  --bg-grad-a: #e3ecf8;
+  --bg-grad-b: #f4f0fb;
+  --bg-elevated: rgba(255, 255, 255, 0.72);
+  --bg-elevated-2: rgba(255, 255, 255, 0.92);
+  --bg-solid: #ffffff;
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --text: #0f172a;
+  --text-dim: #3b4a66;
+  --text-faint: #5b6b88;
+  --accent: #0369a1;
+  --accent-2: #6d28d9;
+  --accent-3: #047857;
+  --warn: #b45309;
+  --crit: #be123c;
+  --ok: #047857;
+  --shadow: 0 14px 40px rgba(15, 23, 42, 0.12);
+  --glow: 0 0 0 1px rgba(3, 105, 161, 0.25), 0 10px 30px rgba(3, 105, 161, 0.1);
+  --code-bg: rgba(15, 23, 42, 0.06);
+  --orb-a: rgba(56, 189, 248, 0.28);
+  --orb-b: rgba(167, 139, 250, 0.22);
+  --orb-c: rgba(52, 211, 153, 0.18);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg-deep);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(900px 600px at 8% -5%, var(--orb-a), transparent 60%),
+    radial-gradient(800px 600px at 100% 10%, var(--orb-b), transparent 60%),
+    radial-gradient(900px 700px at 50% 110%, var(--orb-c), transparent 60%),
+    linear-gradient(160deg, var(--bg-grad-a), var(--bg-deep) 45%, var(--bg-grad-b));
+}
+a { color: var(--accent); }
+h1, h2, h3, h4 { margin: 0; line-height: 1.2; letter-spacing: -0.01em; }
+p { margin: 0 0 10px; }
+code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.glass {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* ---------- header ---------- */
+.hdr {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 20px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+.hdr-burger { display: none; border: 1px solid var(--border); background: var(--bg-elevated-2); border-radius: 10px; width: 40px; height: 40px; cursor: pointer; }
+.hdr-mark {
+  width: 40px; height: 40px; border-radius: 12px; flex: none;
+  display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #04121f;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.hdr-titles { min-width: 0; flex: 1; }
+.hdr-client { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.hdr-title { font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hdr-meta { display: flex; align-items: center; gap: 8px; flex: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--bg-elevated-2); color: var(--text-dim); white-space: nowrap;
+}
+.chip.ver { color: var(--accent); border-color: var(--accent); }
+.theme-btn {
+  border: 1px solid var(--border-strong); background: var(--bg-elevated-2);
+  border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 12.5px; font-weight: 600;
+}
+.theme-btn:hover { box-shadow: var(--glow); }
+
+/* ---------- layout ---------- */
+.shell { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 22px; max-width: 1560px; margin: 0 auto; padding: 22px 20px 40px; }
+.nav {
+  position: sticky; top: 86px; align-self: start; max-height: calc(100vh - 106px); overflow: auto;
+  padding: 12px;
+}
+.nav-group { border-bottom: 1px solid var(--border); }
+.nav-group:last-child { border-bottom: 0; }
+.nav-group > button {
+  width: 100%; text-align: left; background: none; border: 0; cursor: pointer;
+  padding: 10px 8px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint);
+}
+.nav-group > button::after { content: "▾"; transition: transform 0.2s; }
+.nav-group[aria-expanded="false"] > button::after { transform: rotate(-90deg); }
+.nav-group[aria-expanded="false"] .nav-items { display: none; }
+.nav-items { padding: 0 0 8px; }
+.nav-items a {
+  display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 10px;
+  color: var(--text-dim); text-decoration: none; font-weight: 500; font-size: 13.5px; border: 1px solid transparent;
+}
+.nav-items a:hover { background: var(--bg-elevated-2); color: var(--text); }
+.nav-items a.active { background: var(--bg-elevated-2); color: var(--text); border-color: var(--accent); box-shadow: var(--glow); }
+.nav-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-faint); flex: none; }
+.nav-items a.active .nav-dot { background: var(--accent); }
+.scrim { display: none; }
+
+main { min-width: 0; }
+section.panel { padding: 22px; margin-bottom: 22px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px; margin-bottom: 6px; }
+.sec-head h2 { font-size: 20px; font-weight: 700; }
+.sec-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.sec-lede { color: var(--text-dim); max-width: 92ch; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; }
+.c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: span 12; }
+.card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 14px; padding: 16px; min-width: 0; }
+.card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.card h4 { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); margin: 12px 0 6px; }
+.note { font-size: 12.5px; color: var(--text-faint); }
+.clickable { cursor: pointer; transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; text-align: left; width: 100%; display: block; }
+.clickable:hover, .clickable:focus-visible { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--glow); }
+.more { font-size: 12px; font-weight: 600; color: var(--accent); margin-top: 8px; display: inline-block; }
+ul.tight { margin: 0; padding-left: 18px; } ul.tight li { margin-bottom: 4px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 11.5px; padding: 3px 8px; border-radius: 8px; background: var(--bg-elevated-2); border: 1px solid var(--border); color: var(--text-dim); }
+
+/* ---------- KPI row ---------- */
+.kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+.kpi { padding: 16px; border-radius: 16px; position: relative; overflow: hidden; }
+.kpi::after { content: ""; position: absolute; inset: auto -30% -60% auto; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, var(--orb-a), transparent 70%); pointer-events: none; }
+.kpi-val { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kpi-val small { font-size: 15px; font-weight: 700; color: var(--text-dim); }
+.kpi-label { font-size: 12.5px; font-weight: 600; color: var(--text); margin-top: 4px; }
+.kpi-sub { font-size: 11.5px; color: var(--text-faint); margin-top: 2px; }
+.bar { height: 6px; border-radius: 999px; background: var(--bg-elevated-2); margin-top: 10px; position: relative; overflow: visible; }
+.bar > i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 1.1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.bar > b { position: absolute; top: -3px; width: 2px; height: 12px; background: var(--warn); border-radius: 2px; }
+
+/* ---------- pills ---------- */
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; border: 1px solid transparent; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+.pill.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); background: color-mix(in srgb, var(--warn) 12%, transparent); }
+.pill.crit { color: var(--crit); border-color: color-mix(in srgb, var(--crit) 45%, transparent); background: color-mix(in srgb, var(--crit) 12%, transparent); }
+.pill.idle { color: var(--text-faint); border-color: var(--border); }
+.pill.run { color: var(--accent); border-color: var(--accent); }
+.pill.warn::before, .pill.crit::before, .pill.run::before { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 currentColor; opacity: 1; } 50% { box-shadow: 0 0 0 5px transparent; opacity: 0.55; } }
+
+/* ---------- tables ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; align-items: center; }
+.fbtn { border: 1px solid var(--border); background: var(--bg-elevated); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--text-dim); }
+.fbtn[aria-pressed="true"] { color: var(--text); border-color: var(--accent); background: var(--bg-elevated-2); box-shadow: var(--glow); }
+.search { flex: 1 1 200px; min-width: 160px; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text); font: inherit; }
+.tbl-wrap { overflow: auto; border: 1px solid var(--border); border-radius: 12px; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+.tbl th { text-align: left; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-faint); padding: 10px 12px; background: var(--bg-elevated-2); position: sticky; top: 0; }
+.tbl td { padding: 10px 12px; border-top: 1px solid var(--border); vertical-align: top; }
+.tbl tr.rowlink { cursor: pointer; }
+.tbl tr.rowlink:hover td, .tbl tr.rowlink:focus-visible td { background: var(--bg-elevated-2); }
+.tbl td.cat { color: var(--text-faint); font-size: 12px; white-space: nowrap; }
+.tbl td.dim { color: var(--text-dim); }
+table.tbl.matrix { min-width: 0; font-size: 13px; }
+.matrix th, .matrix td { padding: 8px 4px; }
+.matrix th { letter-spacing: 0.03em; font-size: 10px; }
+.matrix th:first-child, .matrix td:first-child { padding-left: 12px; width: 32%; }
+.matrix td.hit { text-align: center; color: var(--accent-3); font-weight: 800; }
+.matrix td.miss { text-align: center; color: var(--text-faint); }
+.matrix th.rot { text-align: center; }
+
+/* ---------- charts ---------- */
+.chart-box { position: relative; height: 300px; }
+.chart-fallback { color: var(--text-faint); font-size: 13px; padding: 16px; }
+
+/* ---------- lifecycle ---------- */
+.steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; counter-reset: step; }
+.step { position: relative; padding: 16px 14px 14px; }
+.step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; font-weight: 800; font-size: 13px; color: #04121f; background: linear-gradient(135deg, var(--accent), var(--accent-2)); margin-bottom: 10px; }
+.step p { font-size: 12.5px; color: var(--text-dim); margin: 0; }
+
+/* ---------- flow diagram ---------- */
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 12px 0; }
+.flow-node { flex: 1 1 130px; min-width: 120px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--bg-elevated-2); font-size: 12.5px; position: relative; }
+.flow-node b { display: block; font-size: 12.5px; }
+.flow-node span { color: var(--text-faint); font-size: 11.5px; }
+.flow-node.ai { border-color: var(--accent-2); }
+.flow-node.ctl { border-color: var(--accent-3); }
+.flow-arrow { align-self: center; color: var(--text-faint); font-weight: 700; }
+pre.code { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--code-bg); border: 1px solid var(--border); font-size: 12px; line-height: 1.5; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+
+/* ---------- simulator ---------- */
+.sim-steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.sim-step { padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-elevated); min-height: 96px; transition: border-color 0.25s, background 0.25s; }
+.sim-step b { display: block; font-size: 12.5px; margin-bottom: 6px; }
+.sim-step small { display: block; color: var(--text-faint); font-size: 11.5px; margin-top: 6px; }
+.sim-step.is-run { border-color: var(--accent); }
+.sim-step.is-ok { border-color: color-mix(in srgb, var(--ok) 60%, transparent); }
+.sim-step.is-warn { border-color: var(--warn); }
+.sim-step.is-crit { border-color: var(--crit); }
+.sim-log { max-height: 210px; }
+.btn { border: 1px solid var(--border-strong); background: var(--bg-elevated-2); border-radius: 10px; padding: 8px 14px; cursor: pointer; font-weight: 600; font-size: 13px; }
+.btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #04121f; border-color: transparent; }
+.btn:hover { box-shadow: var(--glow); }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+
+/* ---------- checklist ---------- */
+.chk-group { margin-bottom: 12px; }
+.chk-item { display: flex; gap: 10px; align-items: flex-start; padding: 7px 8px; border-radius: 10px; }
+.chk-item:hover { background: var(--bg-elevated-2); }
+.chk-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); flex: none; }
+.chk-item.done span { color: var(--text-faint); text-decoration: line-through; }
+
+/* ---------- 3D ---------- */
+.topo { position: relative; height: 440px; border-radius: 14px; border: 1px solid var(--border); background: var(--code-bg); overflow: hidden; touch-action: none; cursor: grab; }
+.topo:active { cursor: grabbing; }
+.topo canvas { display: block; width: 100%; height: 100%; }
+.topo-label { position: absolute; transform: translate(-50%, -160%); font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 7px; background: var(--bg-solid); border: 1px solid var(--border); color: var(--text); pointer-events: none; white-space: nowrap; opacity: 0.94; }
+.topo-hint { position: absolute; left: 12px; bottom: 10px; font-size: 11.5px; color: var(--text-faint); pointer-events: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 12px; color: var(--text-dim); margin-top: 10px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+/* ---------- plan + Q&A ---------- */
+.plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.plan .card { border-top: 3px solid var(--accent); }
+.plan .card:nth-child(2) { border-top-color: var(--accent-2); }
+.plan .card:nth-child(3) { border-top-color: var(--accent-3); }
+details.qa { border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elevated); margin-bottom: 8px; }
+details.qa summary { cursor: pointer; padding: 12px 14px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+details.qa summary::-webkit-details-marker { display: none; }
+details.qa summary::after { content: "+"; color: var(--accent); font-weight: 800; }
+details.qa[open] summary::after { content: "–"; }
+details.qa .qa-body { padding: 0 14px 12px; color: var(--text-dim); }
+
+/* ---------- modal ---------- */
+.modal-back { position: fixed; inset: 0; z-index: 80; display: none; align-items: flex-start; justify-content: center; padding: 4vh 16px; background: rgba(2, 6, 18, 0.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); overflow: auto; }
+.modal-back.open { display: flex; }
+.modal { width: min(900px, 100%); background: var(--bg-solid); border: 1px solid var(--border-strong); border-radius: 18px; box-shadow: var(--shadow); animation: pop 0.22s ease-out; }
+@keyframes pop { from { transform: translateY(10px) scale(0.985); opacity: 0; } to { transform: none; opacity: 1; } }
+.modal-head { padding: 18px 22px 12px; border-bottom: 1px solid var(--border); display: flex; gap: 14px; align-items: flex-start; }
+.modal-head h3 { font-size: 19px; }
+.modal-sub { color: var(--text-dim); font-size: 13.5px; margin-top: 4px; }
+.modal-close { margin-left: auto; border: 1px solid var(--border); background: var(--bg-elevated-2); border-radius: 10px; width: 36px; height: 36px; cursor: pointer; flex: none; font-size: 16px; }
+.modal-toc { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 22px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg-solid); z-index: 1; }
+.modal-toc a { font-size: 11.5px; font-weight: 600; text-decoration: none; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-dim); }
+.modal-toc a:hover { border-color: var(--accent); color: var(--text); }
+.modal-body { padding: 8px 22px 22px; }
+.msec { padding: 12px 0; border-bottom: 1px dashed var(--border); scroll-margin-top: 60px; }
+.msec:last-child { border-bottom: 0; }
+.msec h4 { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.msec p { margin: 0; color: var(--text); }
+.msec.na p { color: var(--text-faint); font-style: italic; }
+
+/* ---------- footer ---------- */
+.ucs-footer { max-width: 1560px; margin: 0 auto 30px; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--text-dim); }
+.ucs-footer strong { color: var(--text); }
+.ucs-footer .ucs-credit { font-weight: 600; }
+
+/* ---------- mount animation ---------- */
+.reveal { opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1280px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .steps, .sim-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1020px) {
+  .shell { grid-template-columns: minmax(0, 1fr); padding: 16px 12px 30px; }
+  .hdr-burger { display: block; }
+  .nav { position: fixed; top: 0; left: 0; bottom: 0; width: 280px; max-height: none; z-index: 70; border-radius: 0 16px 16px 0; transform: translateX(-105%); transition: transform 0.25s; background: var(--bg-solid); }
+  body.nav-open .nav { transform: none; }
+  body.nav-open .scrim { display: block; position: fixed; inset: 0; z-index: 60; background: rgba(2, 6, 18, 0.55); }
+  .c3, .c4, .c5, .c6, .c7, .c8 { grid-column: span 12; }
+  .plan { grid-template-columns: minmax(0, 1fr); }
+  .hdr-meta .chip.opt { display: none; }
+}
+@media (max-width: 640px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps, .sim-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  section.panel { padding: 16px; }
+  .hdr-title { font-size: 14.5px; }
+  .hdr-meta .chip.date { display: none; }
+  .hdr-client .wide { display: none; }
+  .topo { height: 340px; }
+  .topo-label { font-size: 10px; padding: 1px 5px; }
+  table.tbl.stack { min-width: 0; }
+  .tbl.stack thead { display: none; }
+  .tbl.stack tr { display: block; padding: 10px 12px; border-top: 1px solid var(--border); }
+  .tbl.stack tr:first-child { border-top: 0; }
+  .tbl.stack td { display: block; padding: 2px 0; border: 0; }
+  .tbl.stack td.cat { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+@media print {
+  .hdr, .nav, .theme-btn, .modal-back { display: none !important; }
+  .shell { grid-template-columns: 1fr; }
+  body::before { display: none; }
+}
+
+/* ---- Principal TPM additions ---- */
+.csc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: step; }
+.csc .step .plat { display: block; font-size: 11.5px; color: var(--accent-2); margin: 2px 0 6px; font-weight: 600; }
+.csc .step .kpi-line { display: block; font-size: 11.5px; color: var(--text-faint); margin-top: 8px; }
+.illus { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px dashed var(--warn); color: var(--warn); margin-left: 6px; }
+@media (max-width: 1020px) { .csc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .csc { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER BAND ===================== -->
+<header class="hdr" role="banner">
+  <button class="hdr-burger" id="navToggle" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">☰</button>
+  <div class="hdr-mark" aria-hidden="true">UCS</div>
+  <div class="hdr-titles">
+    <div class="hdr-client">Robert Half client · San Jose, CA<span class="wide"> · Principal Technical Program Manager</span></div>
+    <h1 class="hdr-title">Enterprise Transformation, Content Supply Chain &amp; AI Innovation — Command Center</h1>
+  </div>
+  <div class="hdr-meta">
+    <span class="chip ver" id="verChip">v1</span>
+    <span class="chip date">2026-12-09</span>
+    <span class="chip opt">Kenneth P. Barnes</span>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between dark and light theme">☾ Dark</button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="shell">
+
+  <!-- ===================== LEFT ACCORDION NAV ===================== -->
+  <nav class="nav glass" id="nav" aria-label="Sections"></nav>
+
+  <main id="main">
+
+    <!-- ===================== KPI ROW ===================== -->
+    <div class="kpis" id="kpis" aria-label="Headline metrics"></div>
+
+    <!-- ===================== OVERVIEW ===================== -->
+    <section class="panel glass reveal" id="overview">
+      <div class="sec-head"><span class="sec-kicker">Overview</span><h2>The role, the candidate and the fit</h2></div>
+      <p class="sec-lede">A working view of the <strong>Principal Technical Program Manager (Enterprise Transformation, Content Supply Chain &amp; AI Innovation)</strong> role against the candidate, Kenneth P. Barnes: how he would run the program, where the content supply chain and AI innovation work fit, and the evidence behind each claim. Select any tile, row or 3D node for a nine-part detail.</p>
+      <div class="grid">
+        <div class="card c4">
+          <h3>What the role asks</h3>
+          <ul class="tight">
+            <li>Lead cross-functional programs from inception to value realization</li>
+            <li>Build governance, operating models and executive reporting</li>
+            <li>Align business, product, engineering, marketing and professional services</li>
+            <li>Content Supply Chain (CSC) and AI Innovation (AIX) on the Adobe stack</li>
+            <li>Use AI and automation to make delivery itself more effective</li>
+          </ul>
+        </div>
+        <div class="card c4">
+          <h3>What the candidate brings</h3>
+          <ul class="tight">
+            <li>30+ years and 400+ engagements; PMP, PgMP, SAFe, Six Sigma Black Belt</li>
+            <li>Seven Adobe certifications across AEM Sites, AEM Assets and Workfront</li>
+            <li>Governance and automated executive reporting built at Humana and Amazon</li>
+            <li>Agentic workflows with human approval at Ford and the State of Texas</li>
+            <li>A content career that began in online production at Encyclopedia Britannica</li>
+          </ul>
+        </div>
+        <div class="card c4">
+          <h3>How to read this page</h3>
+          <ul class="tight">
+            <li><strong>Crosswalk</strong> — every line of the position overview, with evidence</li>
+            <li><strong>Program leadership</strong> — operating model, forums and a sample dashboard</li>
+            <li><strong>Content Supply Chain</strong> — eight stages with platforms and controls</li>
+            <li><strong>AI Innovation</strong> — six AI patterns for delivery, with controls</li>
+            <li><strong>Proof and plan</strong> — evidence, first 90 days and questions</li>
+          </ul>
+          <p class="note" style="margin-top:10px">Evidence comes from the candidate resume. Dashboard figures are an illustrative sample of how the program would be reported, not client data.</p>
+        </div>
+        <div class="card c12">
+          <h3>Position-overview lines by section</h3>
+          <div class="chart-box"><canvas id="chartCoverage" aria-label="Bar chart of position-overview lines mapped per section" role="img"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CROSSWALK ===================== -->
+    <section class="panel glass reveal" id="crosswalk">
+      <div class="sec-head"><span class="sec-kicker">Role fit</span><h2>Job-description crosswalk</h2><span class="pill ok" id="xwCount"></span><span class="pill warn" id="xwPartial"></span></div>
+      <p class="sec-lede">All 23 lines of the position overview, each with the evidence that answers it and where it appears on the resume. Two lines are marked <strong>Partly</strong>: Smartsheet is not on the resume, and Adobe Experience Platform, GenStudio and Firefly are covered by governance and integration work rather than hands-on delivery.</p>
+      <div class="filters" id="xwFilters" role="group" aria-label="Filter by section"></div>
+      <div class="filters"><input class="search" id="xwSearch" type="search" placeholder="Search requirements and evidence…" aria-label="Search requirements and evidence"></div>
+      <div class="tbl-wrap"><table class="tbl stack" id="xwTable"><thead><tr><th style="width:15%">Section</th><th style="width:34%">Position-overview line</th><th>Evidence</th><th style="width:9%">Status</th></tr></thead><tbody></tbody></table></div>
+      <p class="note" id="xwEmpty" hidden>No lines match that filter.</p>
+    </section>
+
+    <!-- ===================== OPERATING MODEL ===================== -->
+    <section class="panel glass reveal" id="lifecycle">
+      <div class="sec-head"><span class="sec-kicker">Program leadership</span><h2>Program operating model</h2></div>
+      <p class="sec-lede">Six phases from inception to value realization. Each phase has named artifacts, forums and exit criteria; open a phase for the method and where it has been used.</p>
+      <div class="steps" id="lifecycleSteps"></div>
+    </section>
+
+    <!-- ===================== GOVERNANCE ===================== -->
+    <section class="panel glass reveal" id="governance">
+      <div class="sec-head"><span class="sec-kicker">Program leadership</span><h2>Governance forums and cadence</h2></div>
+      <p class="sec-lede">The forums that make a matrixed program decide quickly: who chairs each one, how often it meets, and what it is allowed to decide. Select a forum for its pack, inputs and how AI can prepare it.</p>
+      <div class="tbl-wrap"><table class="tbl stack" id="govTable"><thead><tr><th style="width:26%">Forum</th><th style="width:12%">Cadence</th><th style="width:20%">Chair</th><th>Decides</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section class="panel glass reveal" id="dashboard">
+      <div class="sec-head"><span class="sec-kicker">Program leadership</span><h2>Program dashboard</h2><span class="illus">Illustrative sample</span></div>
+      <p class="sec-lede">How the program would be reported to the steering committee: milestone health by workstream, value realization against target, and the RAID mix. The figures are a sample of the format, not client data; in the role they come straight from Jira, Workfront and the content platforms.</p>
+      <div class="grid">
+        <div class="card c6">
+          <h3>Milestone health by workstream</h3>
+          <div class="chart-box"><canvas id="chartHealth" aria-label="Stacked bar chart of milestone health by workstream, illustrative" role="img"></canvas></div>
+        </div>
+        <div class="card c6">
+          <h3>Content cycle-time reduction — target and actual</h3>
+          <div class="chart-box"><canvas id="chartValue" aria-label="Line chart of cycle-time reduction target and actual by quarter, illustrative" role="img"></canvas></div>
+        </div>
+        <div class="card c5">
+          <h3>RAID mix</h3>
+          <div class="chart-box"><canvas id="chartRaid" aria-label="Doughnut chart of risks, assumptions, issues and dependencies, illustrative" role="img"></canvas></div>
+        </div>
+        <div class="card c7">
+          <h3>What a steering pack carries</h3>
+          <ul class="tight">
+            <li><strong>Outcomes vs plan</strong> — value measures against baselines, not activity counts</li>
+            <li><strong>Milestone health</strong> — by workstream, with the reason behind every amber and red</li>
+            <li><strong>Top risks and dependencies</strong> — owner, date and the decision needed</li>
+            <li><strong>Decisions requested</strong> — options, recommendation and the cost of waiting</li>
+            <li><strong>AI pilots</strong> — results against success measures and the scale / change / stop call</li>
+          </ul>
+          <p class="note">At Humana this pack is generated weekly and monthly from Azure DevOps and Jira data; see Evidence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CSC ===================== -->
+    <section class="panel glass reveal" id="csc">
+      <div class="sec-head"><span class="sec-kicker">Content Supply Chain</span><h2>Eight stages, the platforms behind them, and what gets measured</h2></div>
+      <p class="sec-lede">The content supply chain from request to measurement on the Adobe stack. Each stage names the platform, the measure the program tracks, and — in its detail — the controls and comparable work.</p>
+      <div class="csc" id="cscGrid"></div>
+    </section>
+
+    <!-- ===================== 3D MAP ===================== -->
+    <section class="panel glass reveal" id="map">
+      <div class="sec-head"><span class="sec-kicker">Content Supply Chain × AI Innovation</span><h2>3D program map</h2></div>
+      <p class="sec-lede">The program office at the center, the eight content supply chain stages around it, and the six AI patterns on the outer ring, each linked to the stage it improves. Drag to rotate; select a node for detail.</p>
+      <div class="topo" id="topo" aria-label="3D map of the program office, content supply chain stages and AI patterns"><span class="topo-hint">Drag to rotate · select a node</span></div>
+      <div class="legend" id="topoLegend"></div>
+    </section>
+
+    <!-- ===================== AIX ===================== -->
+    <section class="panel glass reveal" id="aix">
+      <div class="sec-head"><span class="sec-kicker">AI Innovation</span><h2>Six AI patterns that make delivery more effective</h2></div>
+      <p class="sec-lede">Practical uses of AI inside the program and the content supply chain — each with a human approval gate, named controls and a success measure. Choose a pattern to see its flow.</p>
+      <div class="seg" id="aixTabs" role="tablist" aria-label="AI pattern"></div>
+      <div class="grid">
+        <div class="card c12" id="aixDetail"></div>
+        <div class="card c7">
+          <h3>Technique by pattern</h3>
+          <div class="tbl-wrap"><table class="tbl matrix" id="aixMatrix"></table></div>
+        </div>
+        <div class="card c5">
+          <h3>How often each technique is used</h3>
+          <div class="chart-box"><canvas id="chartTech" aria-label="Bar chart of techniques across the six AI patterns" role="img"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTROLS ===================== -->
+    <section class="panel glass reveal" id="controls">
+      <div class="sec-head"><span class="sec-kicker">AI Innovation</span><h2>Human-in-the-loop and AI controls</h2></div>
+      <p class="sec-lede">The controls every AI pattern above runs under, and the framework each one answers to.</p>
+      <div class="tbl-wrap"><table class="tbl stack" id="ctlTable"><thead><tr><th style="width:20%">Control</th><th style="width:30%">Risk addressed</th><th>Where it is enforced</th><th style="width:20%">Reference</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ===================== EVIDENCE ===================== -->
+    <section class="panel glass reveal" id="evidence">
+      <div class="sec-head"><span class="sec-kicker">Proof</span><h2>Evidence from recent programs</h2></div>
+      <p class="sec-lede">Six programs from the resume that show the patterns on this page already working. Select a tile for the detail.</p>
+      <div class="grid" id="evidenceGrid"></div>
+    </section>
+
+    <!-- ===================== PLAN ===================== -->
+    <section class="panel glass reveal" id="plan">
+      <div class="sec-head"><span class="sec-kicker">Proposed</span><h2>First 90 days</h2></div>
+      <p class="sec-lede">A proposed plan for the first three months. It is a starting point for the conversation with the hiring manager, not a commitment made on anyone's behalf.</p>
+      <div class="plan" id="planGrid"></div>
+    </section>
+
+    <!-- ===================== CHECKLIST ===================== -->
+    <section class="panel glass reveal" id="checklist">
+      <div class="sec-head"><span class="sec-kicker">Mobilization</span><h2>Program mobilization checklist</h2><span class="pill idle" id="chkPill">0 of 0</span></div>
+      <p class="sec-lede">What must be true before a transformation program is mobilized. Ticks are kept in this browser only.</p>
+      <div class="bar" style="margin:0 0 16px"><i id="chkBar"></i></div>
+      <div class="grid" id="chkGrid"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+        <button class="btn" id="chkCopy" type="button">Copy as Markdown</button>
+        <button class="btn" id="chkReset" type="button">Clear ticks</button>
+        <span class="note" id="chkMsg" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <!-- ===================== QUESTIONS ===================== -->
+    <section class="panel glass reveal" id="questions">
+      <div class="sec-head"><span class="sec-kicker">Conversation</span><h2>Questions I would bring to the hiring manager</h2></div>
+      <p class="sec-lede">The questions that shape the first 30 days, and why each one matters.</p>
+      <div id="qaList"></div>
+    </section>
+
+    <!-- ===================== SOURCES ===================== -->
+    <section class="panel glass reveal" id="sources">
+      <div class="sec-head"><span class="sec-kicker">Method</span><h2>Sources and method</h2></div>
+      <p class="sec-lede">Position-overview lines are taken from the Robert Half posting (December 2026). Evidence is taken from the candidate resume. Adobe platform descriptions follow the Adobe pages below. Dashboard figures and pattern flows are illustrative; no client data is used.</p>
+      <ul class="tight" id="srcList"></ul>
+      <p class="note" style="margin-top:10px">Company: <a href="https://ucsolutions.com" target="_blank" rel="noopener noreferrer">ucsolutions.com</a> · Open source: <a href="https://github.com/kennyb7322" target="_blank" rel="noopener noreferrer">github.com/kennyb7322</a></p>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===================== DRILL-DOWN MODAL (9-section template) ===================== -->
+<div class="modal-back" id="modalBack" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal" tabindex="-1">
+    <div class="modal-head">
+      <div>
+        <div class="sec-kicker" id="modalKicker"></div>
+        <h3 id="modalTitle"></h3>
+        <div class="modal-sub" id="modalSub"></div>
+      </div>
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close detail">✕</button>
+    </div>
+    <nav class="modal-toc" id="modalToc" aria-label="Detail sections"></nav>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ===================== ATTRIBUTION FOOTER ===================== -->
+<footer class="ucs-footer glass" role="contentinfo">
+  <div>
+    <div class="ucs-credit"><strong>Kenneth P. Barnes</strong> · Founder, CTO &amp; CISO · <strong>UCS Solutions</strong> (Ultimate Computer Solutions, Inc.) · est. 1993</div>
+    <div><a href="mailto:KBarnes@ucsolutions.com">KBarnes@ucsolutions.com</a> · 815-713-4151 · 804-356-5505 · <a href="https://ucsolutions.com" target="_blank" rel="noopener noreferrer">ucsolutions.com</a></div>
+  </div>
+  <div style="text-align:right">
+    <div>Principal TPM · Enterprise Transformation, Content Supply Chain &amp; AI Innovation · <strong>v1</strong></div>
+    <div>2026-12-09 · © UCS Solutions. Prepared for the Robert Half Principal Technical Program Manager role.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* Content for the Principal TPM command center. Evidence statements come from the candidate resume.
+   Dashboard figures are illustrative samples of how a program is reported; they are not client data. */
+window.CC = {
+  ROLE: 'Principal Technical Program Manager (Enterprise Transformation, Content Supply Chain & AI Innovation)',
+
+  CATS: { core: 'Core responsibilities', tech: 'Technical & domain expertise', lead: 'Leadership profile & mindset' },
+
+  CAT_TEMPLATES: {
+    core: {
+      uses: 'Program mobilization, steering-committee preparation, portfolio reviews, and the weekly operating rhythm of a multi-workstream transformation.',
+      examples: 'Humana value-delivery lifecycle and automated executive decks; Ford migration-blocker register; Amazon ARB reporting rebuilt with a 40% cycle-time reduction.',
+      deps: 'An accountable executive sponsor, named workstream owners, an agreed definition of value, and access to the delivery tools where the work is tracked (Jira, Workfront, Azure DevOps).',
+      inter: 'Feeds the governance forums, the program dashboard and the value register; depends on enterprise architecture, product and engineering for sequencing and capacity.',
+      when: 'From the first discovery workshop through hand-over to run and the first value checkpoint — and again at every quarterly re-plan.',
+      future: 'Agent-drafted status, risk and decision summaries with human approval, so program staff spend their time on decisions rather than assembling reports.'
+    },
+    tech: {
+      uses: 'Credible conversations with enterprise architects, engineering leads, product owners and Adobe platform teams; tool and platform choices inside the program.',
+      examples: 'Seven Adobe certifications (AEM Sites, AEM Assets, Workfront); Jira Data Center and Azure DevOps integrated into one value-tracking system; agentic workflows with reviewer approval.',
+      deps: 'Platform roadmaps from Adobe and internal owners, environment access, data from delivery tools, and security and legal review for AI features.',
+      inter: 'Shapes the content supply chain map, the AI innovation portfolio and the controls that sit on every stage.',
+      when: 'Whenever a delivery decision depends on how a platform actually behaves — intake design, asset model, localization, activation, AI feature adoption.',
+      future: 'Content supply chains run increasingly by agents (brief, variant generation, tagging, routing) under brand, rights and content-credential controls.'
+    },
+    lead: {
+      uses: 'Executive forums, matrixed negotiations, ambiguous problem framing and building structure where none exists.',
+      examples: 'Founding and running UCS Solutions since 1993; proposing the Ford Communication Hub and the Humana archetype flavor catalog without being asked.',
+      deps: 'Trust with sponsors and peers, clear decision rights and a candid operating rhythm.',
+      inter: 'Determines how quickly the program can move from discovery to decisions, and how durable the operating model is once the program team steps back.',
+      when: 'Every day of the engagement; most visibly at mobilization, at escalations and at value checkpoints.',
+      future: 'Leaders who can set guardrails for AI-assisted work and coach teams through the change in how work gets done.'
+    }
+  },
+
+  /* [section, job-description line, evidence, where shown, status] — status: 'mapped' or 'partial' */
+  REQS: [
+    ['core', 'Lead complex, cross-functional enterprise programs from strategic inception through implementation, operationalization and value realization.', '30+ years and 400+ engagements through UCS Solutions; Humana value-delivery lifecycle (Ideation → Consultation → Development → Support); 455-artifact State of Texas program; CIO at RPS (DHL) with a ~$100M budget and 140+ staff.', 'Resume: Executive Summary; UCS Solutions, Humana and State of Texas roles; Earlier Career.', 'mapped'],
+    ['core', 'Establish and mature program and portfolio governance, operating models, delivery frameworks and executive reporting.', 'Humana: xDLC repositioned as unified onboarding with ARB/TRB gates; weekly and monthly executive decks generated from the value-delivery system. Amazon: ARB reporting rebuilt, cycle time cut 40%. PMP and PgMP.', 'Resume: Humana and Amazon roles; Representative Programs 2 and 6.', 'mapped'],
+    ['core', 'Drive alignment across business stakeholders, product management, engineering, enterprise architecture and delivery organizations.', 'Enterprise Architect across Humana Enterprise Engineering Services departments; primary ISIT contact on Ford GCP 3.0; delivery with Wipro, Tech Mahindra, Cognizant, NTT DATA and HCL.', 'Resume: Humana, Ford and UCS Solutions roles.', 'mapped'],
+    ['core', 'Translate ambiguous business objectives into structured, actionable delivery roadmaps.', 'Archetype-sequenced end-2026 and 2027 EA roadmap at Humana; discovery → charter → roadmap → benefit case on UCS client programs.', 'Resume: Humana and UCS Solutions roles; How I Run a Program.', 'mapped'],
+    ['core', 'Proactively manage cross-program dependencies, risks, resource constraints and organizational impediments.', 'Ford migration-blocker register and service-readiness briefings to program management; CPCP dependency and status views across 239 applications; RAID management.', 'Resume: Ford and Humana roles; Representative Programs 3 and 4.', 'mapped'],
+    ['core', 'Lead executive communications, steering committees, operating committees and strategic decision-making forums.', 'ARB / TRB packages and presentations; executive sprint-demo videos and playbooks at Humana; CIO-level roadmap briefings.', 'Resume: Humana and Amazon roles; Why I Fit This Role.', 'mapped'],
+    ['core', 'Identify opportunities to leverage AI, automation and emerging technologies to improve delivery effectiveness and organizational productivity.', 'AI-maintained Communication Hub (Ford); agentic documentation of 455 artifacts (State of Texas); AI-augmented ARB dashboards (Amazon); auto-generated executive reporting (Humana).', 'Resume: Ford, State of Texas, Amazon and Humana roles.', 'mapped'],
+    ['core', 'Establish measurable business outcomes and connect technology delivery to tangible enterprise value.', '40% faster ARB cycle time; 46% cost reduction; 99.99% uptime; 60% fewer defects; 50% fewer manual processes; Power BI adoption, CSAT, deflection and ROI dashboards.', 'Resume: Why I Fit This Role; Principal Architect 2017 – 2023; Representative Program 1.', 'mapped'],
+    ['tech', 'Enterprise-scale digital transformation and technology implementation.', '239-application multi-cloud program (Humana); Ford GCP 3.0 modernization; 700+ SharePoint and Microsoft 365 migrations; 300+ Azure, Microsoft 365 and Power Platform onboarding initiatives.', 'Resume: Humana, Ford, WME and Principal Architect roles.', 'mapped'],
+    ['tech', 'Adobe Experience Cloud ecosystem — preferably AEM, Workfront, GenStudio, Firefly and Adobe Experience Platform.', 'Seven Adobe certifications across AEM Sites, AEM Assets and Workfront; AEM as the DAM in an AI-assisted campaign workflow. GenStudio and Firefly: AI-governance controls for adoption (approved models, content credentials, human approval). Adobe Experience Platform: integration patterns with CRM, identity and analytics rather than hands-on AEP delivery.', 'Resume: Certifications; Representative Program 1; Content Supply Chain table.', 'partial'],
+    ['tech', 'Content Supply Chain — content creation, production, asset management, localization, orchestration and activation.', 'Campaign brief and asset workflow (intake → review → DAM → publish → measure); Director of Online Production at Encyclopedia Britannica; AEM Sites multi-site and multi-language scope; content migrations at scale.', 'Resume: Content Supply Chain table; Representative Programs 1 and 7; Earlier Career.', 'mapped'],
+    ['tech', 'AI-enabled business transformation, agentic workflows, intelligent automation and human-in-the-loop governance.', 'Agentic workflows with reviewer approval (Ford, State of Texas); Copilot Studio and Power Automate automation; AI adoption governance aligned to NIST AI RMF and ISO/IEC 42001 (Humana).', 'Resume: Ford, State of Texas and Humana roles.', 'mapped'],
+    ['tech', 'Agile, hybrid and enterprise-scale delivery methodologies.', 'SAFe, Scrum Master, PMP, PgMP and Six Sigma Black Belt; hybrid delivery across SI and client teams.', 'Resume: Certifications; Core Competencies.', 'mapped'],
+    ['tech', 'Program and portfolio management tooling, including Jira, Workfront, Smartsheet and executive dashboards.', 'Jira Data Center and Azure DevOps integrated into one value-tracking system (Humana); Workfront Core Developer / Project Manager certification; Microsoft Project (Microsoft MVP, Project); Power BI executive dashboards. Smartsheet is not listed on the resume.', 'Resume: Humana role; Tools & Technical Environment.', 'partial'],
+    ['tech', 'Strong technical fluency to engage credibly with enterprise architects, engineering leaders and product teams.', 'TOGAF 9 and SABSA Master; hands-on architecture across Azure, GCP, AWS and OCI; SAP LeanIX and ServiceNow.', 'Resume: Certifications; Amazon and Ford roles.', 'mapped'],
+    ['lead', 'Consultative — approaches challenges through discovery, critical thinking and business-outcome orientation.', 'Discovery workshops with business, marketing, product and engineering leaders before any plan is written.', 'Resume: UCS Solutions role.', 'mapped'],
+    ['lead', 'Highly autonomous — requires minimal direction and establishes structure where none exists.', 'Founder of UCS Solutions since 1993; built Humana\'s value-delivery and reporting system with minimal direction.', 'Resume: UCS Solutions and Humana roles.', 'mapped'],
+    ['lead', 'Strategic and execution-oriented — equally comfortable presenting to executives and working detailed delivery challenges with technical teams.', 'Executive roadmaps and steering forums alongside hands-on FSA reviews and blocker resolution at Ford.', 'Resume: Ford and Humana roles.', 'mapped'],
+    ['lead', 'Entrepreneurial — proactively identifies organizational gaps and develops solutions beyond assigned responsibilities.', 'Founded UCS Solutions and Technical Paradigm; proposed the Ford Communication Hub and Humana\'s archetype flavor catalog unprompted.', 'Resume: Ford and Humana roles.', 'mapped'],
+    ['lead', 'AI-forward — embraces emerging AI capabilities and understands their practical application to enterprise delivery.', 'Agentic workflows, RAG frameworks and Copilot Studio agents in production; AI adoption governance standards.', 'Resume: Ford, State of Texas, WME and Humana roles.', 'mapped'],
+    ['lead', 'Organizationally savvy — navigates complex stakeholder dynamics and influences outcomes without direct authority.', 'Leads through influence as a consultant across client departments, system integrators and service owners.', 'Resume: Why I Fit This Role.', 'mapped'],
+    ['lead', 'Continuous-improvement oriented — challenges inefficient processes constructively and establishes scalable, repeatable practices.', 'Six Sigma Black Belt; replaced manual and static reporting with live, automated systems at Humana and Amazon.', 'Resume: Humana and Amazon roles.', 'mapped'],
+    ['lead', 'Executive presence — strong communication, sound judgment, diplomacy and the ability to distill complexity into actionable decisions.', 'Executive decks, demo videos and CIO briefings; Microsoft MVP (Project, SharePoint).', 'Resume: Humana role; Certifications.', 'mapped']
+  ],
+
+  LIFECYCLE: [
+    { id: 'lc-1', name: 'Inception & discovery', line: 'Frame the problem, map stakeholders, baseline today and agree what value means.',
+      m: { what: 'The opening phase: a short, structured discovery that turns an ambiguous mandate into a charter with measurable outcomes.', how: 'Discovery workshops with business, product, engineering, marketing and professional services; current-state review of delivery tools and data; value hypotheses written as baseline → target.', where: 'Every UCS client program; discovery-first engagements across healthcare, government and financial services.', uses: 'Standing up a Content Supply Chain or AI Innovation program; re-baselining a program that has lost direction.', examples: 'Humana: initiatives traced from ideation onward before any reporting was automated. UCS client programs: charters and benefit cases sized by effort, ROI and payback.', deps: 'A named executive sponsor and access to the people who do the work today.', inter: 'Sets the scope that governance, roadmap and value tracking all depend on.', when: 'Weeks 1–4, and whenever the mandate changes materially.', future: 'AI-assisted discovery: transcripts summarized into themes, pain points and candidate measures for the team to validate.' } },
+    { id: 'lc-2', name: 'Mobilize & govern', line: 'Seat the forums, set decision rights and stand up the operating rhythm.',
+      m: { what: 'The operating model: who decides what, in which forum, on which cadence, with which data.', how: 'RACI and decision rights; steering and operating committees; governance calendar; Jira / Workfront structure aligned to workstreams; RAID log with escalation thresholds.', where: 'Humana unified onboarding with ARB/TRB gates; Amazon architecture review modernization.', uses: 'Matrixed programs spanning business, product, engineering, marketing and professional services.', examples: 'xDLC as one governed path for intake, discovery and approvals (Humana).', deps: 'Sponsor mandate; agreement from functional leaders on decision rights.', inter: 'Every later phase runs through these forums and this data.', when: 'Weeks 3–8, refreshed quarterly.', future: 'Agents that prepare forum packs and track decisions, with humans making and recording the decisions.' } },
+    { id: 'lc-3', name: 'Roadmap & plan', line: 'Decompose objectives into workstreams, sequence them and confirm capacity.',
+      m: { what: 'The integrated roadmap: workstreams, epics, dependencies, milestones and capacity in one view.', how: 'Capability map → workstreams → epics; dependency map across programs; quarterly or PI planning; capacity plan by team.', where: 'Humana end-2026 and 2027 EA roadmap sequenced by application archetype.', uses: 'Sequencing content supply chain stages and AI pilots without starving business-as-usual delivery.', examples: 'Archetype "flavor" catalog: certified patterns are green-lit, deviations take an exception path.', deps: 'Workstream owners, architecture input and an honest capacity picture.', inter: 'Drives the dependency and risk views in the dashboard.', when: 'After mobilization, then every quarter or program increment.', future: 'Scenario planning with AI-generated options for re-sequencing when a dependency slips.' } },
+    { id: 'lc-4', name: 'Deliver', line: 'Run the increments, remove impediments and keep decisions fast.',
+      m: { what: 'Execution across agile and hybrid teams with a weekly rhythm of status, risks and decisions.', how: 'Sprint or PI reviews; weekly status from the tools of record; decision log; escalation paths with time limits.', where: 'Ford GCP 3.0 waves; State of Texas repository modernization; UCS client delivery.', uses: 'Multi-team delivery where one team\'s blocker is another\'s critical path.', examples: 'Ford: migration-blocker register used by program management to sequence waves.', deps: 'Teams working in the agreed tools; product owners available for decisions.', inter: 'Feeds the dashboard and the operating committee.', when: 'Continuously once the roadmap is approved.', future: 'Early-warning agents that flag dependency risk from ticket movement before status meetings do.' } },
+    { id: 'lc-5', name: 'Operationalize', line: 'Hand over to run: support model, training, playbooks and hypercare.',
+      m: { what: 'The transition from project to business-as-usual ownership.', how: 'Runbooks, process playbooks, training and demo videos; hypercare with exit criteria; support model and owner sign-off.', where: 'Humana executive sprint-demo videos and process playbooks; campaign workflow taken from prototype to production.', uses: 'New intake processes, DAM workflows, AI features and reporting going live.', examples: 'Campaign brief and asset workflow moved to production through architecture and security review.', deps: 'Receiving teams with capacity and authority.', inter: 'Adoption here determines whether value realization succeeds.', when: 'Before and immediately after each go-live.', future: 'In-tool assistants that answer "how do I…" questions from the playbooks.' } },
+    { id: 'lc-6', name: 'Realize value', line: 'Measure outcomes against baselines and keep improving.',
+      m: { what: 'Proof that delivery produced the outcomes promised in the charter.', how: 'Benefits register; Power BI value dashboard over the tools of record; quarterly value checkpoints with the sponsor; retrospectives.', where: 'Campaign workflow (adoption, CSAT, deflection, ROI); Amazon (40% faster ARB cycle time).', uses: 'Funding decisions, scale-up decisions for AI pilots, executive reporting.', examples: 'Power BI executive dashboard for adoption, satisfaction, deflection and ROI.', deps: 'Baselines captured in discovery; data from the delivery and content platforms.', inter: 'Closes the loop to inception and the next planning cycle.', when: 'From the first release, then quarterly.', future: 'Continuous value telemetry from content and delivery platforms rather than quarterly spreadsheets.' } }
+  ],
+
+  FORUMS: [
+    { id: 'fo-steer', name: 'Executive steering committee', cadence: 'Monthly', chair: 'Executive sponsor', decides: 'Scope, funding, priorities, cross-org trade-offs',
+      m: { what: 'The senior decision forum for the program.', how: 'A one-page decision pack: outcomes vs plan, top risks, decisions needed with options and a recommendation.', where: 'Executive and CIO-level forums across UCS programs; architecture leadership reporting at Humana.', uses: 'Approving roadmap changes, resolving cross-organization conflicts, funding AI scale-up.', examples: 'Monthly decks generated from the same data the teams use (Humana).', deps: 'Accurate data from the operating committee and the dashboard.', inter: 'Sets direction for the operating committee and portfolio review.', when: 'Monthly, plus ad hoc for escalations past threshold.', future: 'Decision packs drafted by an agent from tool data, reviewed by the program lead.' } },
+    { id: 'fo-ops', name: 'Program operating committee', cadence: 'Weekly', chair: 'Principal TPM', decides: 'Dependencies, risk responses, sequencing within scope',
+      m: { what: 'The working forum where workstream leads resolve cross-team issues.', how: 'RAID review, dependency board, milestone health, decisions inside delegated authority, escalations out.', where: 'Ford GCP 3.0 blocker reviews; UCS program delivery.', uses: 'Keeping CSC workstreams and AI pilots moving together.', examples: 'Migration-blocker register reviewed with program management to sequence waves (Ford).', deps: 'Workstream leads with authority to commit.', inter: 'Feeds the steering committee; takes direction from it.', when: 'Weekly.', future: 'Agent-maintained RAID log with suggested owners and due dates.' } },
+    { id: 'fo-portfolio', name: 'Portfolio & intake review', cadence: 'Bi-weekly', chair: 'Portfolio owner', decides: 'What enters the roadmap and in what order',
+      m: { what: 'The gate between demand and delivery.', how: 'Scored intake (value, effort, risk, strategic fit); capacity check; decision recorded with rationale.', where: 'Humana unified onboarding (xDLC) and value-delivery lifecycle.', uses: 'Content requests, AI use-case proposals, platform enhancements.', examples: 'Ideation → Consultation → Development → Support at Humana.', deps: 'Intake data captured at request time (Workfront forms, Jira issue types).', inter: 'Feeds the roadmap; reports to the steering committee.', when: 'Bi-weekly, monthly for low volume.', future: 'AI pre-scoring of requests with human confirmation.' } },
+    { id: 'fo-arb', name: 'Architecture & design review', cadence: 'Weekly', chair: 'Enterprise architecture', decides: 'Patterns, exceptions, platform fit',
+      m: { what: 'Technical governance for solutions entering delivery.', how: 'ARB/TRB gates; approved patterns green-lit; deviations through an exception path with ADRs.', where: 'Humana ARB/TRB and archetype flavors; Amazon ARB (40% faster).', uses: 'AEM / Workfront integration designs, AI feature designs, data flows.', examples: 'Archetype flavor catalog: certified flavors green-lit, deviations to exceptions.', deps: 'Published standards and patterns.', inter: 'Gate inside the delivery lifecycle; informs the risk register.', when: 'Before build and before production.', future: 'Automated pattern conformance checks before human review.' } },
+    { id: 'fo-ai', name: 'AI review board', cadence: 'Bi-weekly', chair: 'AI governance lead', decides: 'Pilot approval, risk tier, scale-up',
+      m: { what: 'The forum that approves AI use cases and their controls.', how: 'Risk tiering, evaluation results, human-in-the-loop design, content-credential and rights checks, monitoring plan.', where: 'AI/AGI adoption governance at Humana (NIST AI RMF, ISO/IEC 42001).', uses: 'GenStudio and Firefly adoption decisions; agentic workflow pilots.', examples: 'Approved-platform standards, agent registration, guardrails and evaluation gates.', deps: 'Legal, brand, security and privacy participation.', inter: 'Feeds AI pilots into the portfolio review; reports to steering.', when: 'Before any AI feature reaches real content or customers.', future: 'Continuous evaluation dashboards replacing point-in-time approvals.' } },
+    { id: 'fo-release', name: 'Release & change board', cadence: 'Per release', chair: 'Delivery lead', decides: 'Go / no-go, hypercare exit',
+      m: { what: 'The final gate before changes reach users.', how: 'Readiness checklist, rollback plan, support model confirmation, communications ready.', where: 'Ford zero-downtime migration strategy; State of Texas zero-downtime cutovers.', uses: 'Content workflow changes, platform upgrades, AI feature launches.', examples: 'Zero-downtime F5 BIG-IP cutovers (State of Texas).', deps: 'Test evidence and operational sign-off.', inter: 'Closes delivery and opens operationalization.', when: 'Every release.', future: 'Agentic readiness checks that assemble evidence automatically.' } }
+  ],
+
+  CSC: [
+    { id: 'csc-1', name: 'Intake & planning', plat: 'Adobe Workfront', line: 'One front door for content requests, with the metadata captured at request time.', kpi: 'Request-to-start time · rework from missing information',
+      m: { what: 'The front door of the content supply chain.', how: 'Workfront request queues and custom forms; routing rules; prioritization scoring; capacity view; planning against campaigns and launches.', where: 'Asset-request intake in the campaign workflow; unified onboarding at Humana; case intake and routing in Texas.', uses: 'Campaign briefs, asset requests, localization requests, AI-assist requests.', examples: 'Campaign workflow: asset requests routed by Power Automate with required fields at request time.', deps: 'Agreed request taxonomy and required metadata.', inter: 'Everything downstream inherits the quality of intake data.', when: 'First stage to stabilize — it sets the data the rest of the chain relies on.', future: 'Brief-to-request agents that draft the request from a conversation for the requester to confirm.' } },
+    { id: 'csc-2', name: 'Creation & production', plat: 'Creative Cloud · Firefly · GenStudio', line: 'Human and generative creation under brand and rights controls.', kpi: 'Assets per brief · time to first draft',
+      m: { what: 'Producing the content: design, copy, video and generated variants.', how: 'Brand kits and templates; approved generative models; content credentials on generated assets; human approval before use.', where: 'Campaign-brief agent grounded on brand guidelines; AI adoption governance at Humana.', uses: 'Variant generation, resizing, copy drafts, imagery.', examples: 'Copilot agent grounded on briefs, brand guidelines and approved asset libraries.', deps: 'Brand guidelines, approved-model policy, legal guidance on generated content.', inter: 'Feeds review and approval; draws on approved assets in AEM.', when: 'After intake, once the brief and brand rules are set.', future: 'Agents producing on-brand variants at scale with humans approving sets rather than single assets.' } },
+    { id: 'csc-3', name: 'Review & approval', plat: 'Workfront review & proofing', line: 'Legal and brand lanes with SLAs and a complete audit trail.', kpi: 'Review rounds per asset · approval cycle time',
+      m: { what: 'The quality and compliance gate for content.', how: 'Proofing in Workfront; legal and brand review lanes; approval SLAs; audit trail; escalation for overdue reviews.', where: 'Legal and brand routing in the campaign workflow; reviewer approval on every generated artifact in Texas.', uses: 'Regulated claims, brand compliance, generated-content approval.', examples: 'Human approval gates with 21 CFR Part 11 audit logging for regulated documents.', deps: 'Named reviewers and agreed SLAs.', inter: 'The most common bottleneck; drives cycle time for the whole chain.', when: 'Every asset before it is stored as approved.', future: 'AI pre-checks for brand and claims so reviewers focus on judgement calls.' } },
+    { id: 'csc-4', name: 'Asset management', plat: 'AEM Assets · Workfront for AEM Enhanced Connector', line: 'One system of record for approved assets, with rights and expiry.', kpi: 'Reuse rate · time to find an asset',
+      m: { what: 'The governed library of approved content.', how: 'Metadata schemas, taxonomy and tagging; folder and permission model; rights and expiry metadata; Workfront-to-AEM handoff through the connector.', where: 'AEM / SharePoint DAM check-in and check-out in the campaign workflow; taxonomy and stewardship standards at Amazon.', uses: 'Reuse, rights management, distribution to channels and partners.', examples: 'DAM check-in and check-out automated with Power Automate.', deps: 'Metadata model and stewardship roles.', inter: 'Source for localization and activation; target of review and approval.', when: 'As soon as approval completes.', future: 'Automatic tagging and rights checks, with stewards reviewing exceptions.' } },
+    { id: 'csc-5', name: 'Localization', plat: 'AEM language copies & translation workflows', line: 'Locale variants without re-creating the original.', kpi: 'Time to localize · locales per launch',
+      m: { what: 'Adapting approved content for languages and markets.', how: 'Locale model; translation workflows and vendor SLAs; reuse of approved masters; in-market review.', where: 'Multi-site and multi-language structures within the AEM Sites certification scope.', uses: 'Global launches, regional campaigns.', examples: 'Language copies managed from approved masters rather than new requests.', deps: 'Translation vendors or services; regional reviewers.', inter: 'Draws on asset management; feeds activation.', when: 'Planned at intake, executed after approval.', future: 'Machine translation with human post-editing and automated terminology checks.' } },
+    { id: 'csc-6', name: 'Orchestration', plat: 'Workfront Fusion · AEM workflows', line: 'Automated handoffs between stages and systems.', kpi: 'Manual handoffs per asset',
+      m: { what: 'The automation that moves work between stages without email.', how: 'Workfront Fusion scenarios and platform workflows; event-driven integration; status written back to the tool of record.', where: 'Power Automate and Logic Apps orchestration in the campaign workflow; automation kit for the Ford communication hub.', uses: 'Status sync, asset handoff, notifications, reporting feeds.', examples: 'Asset requests, review routing and DAM actions chained in one flow.', deps: 'APIs and connectors; integration ownership.', inter: 'Connects every stage; its data powers measurement.', when: 'Once stages are stable enough to automate.', future: 'Agents coordinating the chain end to end with human checkpoints.' } },
+    { id: 'csc-7', name: 'Activation', plat: 'AEM Sites · Adobe Experience Platform', line: 'Approved content published to channels and audiences on schedule.', kpi: 'On-time launch rate',
+      m: { what: 'Getting content live in channels and in front of the right audiences.', how: 'Release calendar; channel-readiness and go-live checklists; publishing from AEM Sites or headless delivery; audience activation through the customer data platform.', where: 'Online production and digital content delivery at Encyclopedia Britannica; social publishing integration in the campaign workflow.', uses: 'Web, app, email, paid and social launches.', examples: 'Logic Apps integration with social publishing platforms.', deps: 'Channel owners and launch dates.', inter: 'Draws on asset management and localization; feeds measurement.', when: 'Per launch.', future: 'Personalized variants activated automatically from approved sets.' } },
+    { id: 'csc-8', name: 'Measurement', plat: 'Adobe Analytics / CJA · Power BI', line: 'Cycle time, throughput, reuse and cost — and content performance.', kpi: 'Cycle time · cost per asset · reuse rate',
+      m: { what: 'How the chain and its content are measured.', how: 'Operational KPIs from Workfront and AEM; content performance from analytics; one value dashboard for the program.', where: 'Power BI adoption, CSAT, deflection and ROI dashboard; 40% faster ARB cycle time at Amazon.', uses: 'Program value checkpoints; deciding where AI helps most.', examples: 'Executive dashboard for adoption, satisfaction, deflection and ROI.', deps: 'Baselines from discovery; data access.', inter: 'Feeds the steering committee and the next roadmap cycle.', when: 'From the first release.', future: 'Closed-loop optimization where performance data shapes the next brief.' } }
+  ],
+
+  TECHNIQUES: ['LLM summarization', 'Retrieval (RAG)', 'Classification', 'Generation', 'Agent orchestration', 'Workflow automation', 'Human approval gate', 'Evaluation'],
+
+  AIX: [
+    { id: 'aix-1', name: 'Steering packs from tool data', line: 'Agent-drafted status, risk and decision packs from Jira, Workfront and Azure DevOps, reviewed by the program lead.',
+      flow: [['Tool data', 'Jira · Workfront · ADO', ''], ['Draft pack', 'LLM summary', 'ai'], ['Program lead review', 'edit and approve', 'ctl'], ['Steering forum', 'decisions recorded', '']],
+      blocks: ['Connectors to the tools of record', 'Pack template agreed with the sponsor', 'Decision log'], controls: ['Human approval before distribution', 'Source links on every figure', 'No content outside the program\'s data'],
+      tech: ['LLM summarization', 'Workflow automation', 'Human approval gate'], kpi: 'Hours to prepare a steering pack',
+      m: { what: 'Automated first drafts of the program\'s executive reporting.', how: 'Data pulled from delivery tools; an LLM drafts the narrative; the program lead edits and approves; the pack is distributed.', where: 'Humana: weekly and monthly decks generated from the value-delivery system; Ford: agent-drafted meeting digests.', uses: 'Steering committees, operating committees, sponsor updates.', examples: 'Ford Communication Hub: transcribed meetings → agent-drafted digests → reviewer approval → routing.', deps: 'Clean tool data and an agreed pack template.', inter: 'Feeds the steering committee; depends on the operating rhythm.', when: 'Once the tools of record are in use across workstreams.', future: 'Packs that answer follow-up questions interactively in the forum.' } },
+    { id: 'aix-2', name: 'Intake triage & brief drafting', line: 'Requests classified, scored and drafted into complete briefs before they reach a human queue.',
+      flow: [['Request', 'form or chat', ''], ['Classify & score', 'type, value, effort', 'ai'], ['Draft brief', 'from templates', 'ai'], ['Requester confirms', 'edit and submit', 'ctl'], ['Workfront queue', 'routed', '']],
+      blocks: ['Workfront request forms', 'Brief templates and brand guidelines', 'Scoring model'], controls: ['Requester confirms every draft', 'Scoring explained, not just stated', 'Overrides logged'],
+      tech: ['Classification', 'Generation', 'Retrieval (RAG)', 'Human approval gate'], kpi: 'Requests returned for missing information',
+      m: { what: 'AI help at the front door of the content supply chain.', how: 'The request is classified and pre-scored; a brief is drafted from templates and brand rules; the requester confirms; the request is routed.', where: 'Campaign-brief agent grounded on briefs and brand guidelines; case intake and routing in Texas.', uses: 'Content requests, localization requests, AI-assist requests.', examples: 'Copilot agent available in chat, Word and PowerPoint for campaign briefs.', deps: 'Intake taxonomy and templates.', inter: 'Improves every downstream stage by raising intake quality.', when: 'Early — it is low-risk and high-leverage.', future: 'Conversational intake that negotiates scope and dates with the requester.' } },
+    { id: 'aix-3', name: 'Dependency & risk early warning', line: 'Signals from ticket movement and dates flag slipping dependencies before status meetings do.',
+      flow: [['Tickets & dates', 'cross-team', ''], ['Detect slippage', 'rules + model', 'ai'], ['Suggest owner & action', 'draft', 'ai'], ['Operating committee', 'accept or dismiss', 'ctl']],
+      blocks: ['Dependency map', 'RAID log', 'Escalation thresholds'], controls: ['Suggestions only — owners decide', 'False-positive review', 'Thresholds agreed in governance'],
+      tech: ['Classification', 'Evaluation', 'Workflow automation', 'Human approval gate'], kpi: 'Days of warning before a missed milestone',
+      m: { what: 'An early-warning layer on the program\'s dependency map.', how: 'Rules and a model watch for stalled tickets, moved dates and blocked links; suggestions go to the operating committee.', where: 'Ford migration-blocker register; CPCP status views across 239 applications at Humana.', uses: 'Cross-workstream milestones, platform dependencies, vendor deliveries.', examples: 'Blocker register by category, impacted applications and latest update (Ford).', deps: 'Dependencies recorded in the tools, not in slides.', inter: 'Feeds the operating committee and RAID log.', when: 'Once the dependency map is maintained in tools.', future: 'Simulation of the knock-on effect of a slip across the roadmap.' } },
+    { id: 'aix-4', name: 'Auto-tagging & rights checks', line: 'Assets tagged and checked for rights and expiry on check-in, with stewards reviewing exceptions.',
+      flow: [['Asset check-in', 'AEM Assets', ''], ['Tag & extract', 'vision + text', 'ai'], ['Rights & expiry check', 'rules', 'ctl'], ['Steward review', 'exceptions only', 'ctl'], ['Approved library', 'searchable', '']],
+      blocks: ['Metadata schema and taxonomy', 'Rights and expiry fields', 'Stewardship roles'], controls: ['Exception queue for low confidence', 'Rights rules enforced, not suggested', 'Audit of changes'],
+      tech: ['Classification', 'Evaluation', 'Workflow automation', 'Human approval gate'], kpi: 'Reuse rate · assets missing metadata',
+      m: { what: 'Better asset metadata with less manual effort.', how: 'On check-in, models propose tags and extract text; rules check rights and expiry; stewards review only low-confidence results.', where: 'Taxonomy, system-of-record rules and stewardship at Amazon; DAM check-in automation in the campaign workflow.', uses: 'Large asset libraries, migrations, reuse programs.', examples: 'Data-quality KPIs reported to an architecture review board (Amazon).', deps: 'A metadata model people agree on.', inter: 'Raises reuse, which lowers creation volume.', when: 'Before or during a large asset migration.', future: 'Agents that retire expired assets and request renewals automatically.' } },
+    { id: 'aix-5', name: 'Brand & claims pre-check', line: 'Generated and human-made assets checked against brand rules and approved claims before review.',
+      flow: [['Asset submitted', 'for review', ''], ['Brand & claims check', 'RAG over guidelines', 'ai'], ['Flags to reviewer', 'with citations', 'ctl'], ['Legal & brand approve', 'Workfront proofing', 'ctl']],
+      blocks: ['Brand guidelines and approved-claims library', 'Workfront proofing', 'Content credentials on generated assets'], controls: ['Reviewers approve — the check never does', 'Citations to the rule broken', 'Evaluation set kept current'],
+      tech: ['Retrieval (RAG)', 'Classification', 'Evaluation', 'Human approval gate'], kpi: 'Review rounds per asset',
+      m: { what: 'A pre-review that catches routine brand and claims issues.', how: 'The asset and its copy are checked against guidelines and approved claims; flags with citations go to reviewers; humans approve.', where: 'Legal and brand routing in the campaign workflow; reviewer approval on generated artifacts in Texas.', uses: 'Regulated industries, high-volume variant generation.', examples: 'Human approval gates with audit logging for regulated documents.', deps: 'Up-to-date guidelines and claims library.', inter: 'Shortens the review stage, the usual bottleneck.', when: 'When generated variants raise review volume.', future: 'Pre-checks inside the creative tools while the asset is being made.' } },
+    { id: 'aix-6', name: 'Release readiness agent', line: 'Readiness evidence assembled automatically for the release board.',
+      flow: [['Release candidate', 'scope', ''], ['Collect evidence', 'tests, approvals, comms', 'ai'], ['Readiness summary', 'gaps highlighted', 'ai'], ['Release board', 'go / no-go', 'ctl']],
+      blocks: ['Readiness checklist', 'Links to test and approval records', 'Rollback plan template'], controls: ['Board decides', 'Missing evidence blocks "ready"', 'Summary links to sources'],
+      tech: ['Agent orchestration', 'LLM summarization', 'Workflow automation', 'Human approval gate'], kpi: 'Releases with complete evidence',
+      m: { what: 'An agent that prepares the release board\'s evidence.', how: 'It gathers test results, approvals and communications status, summarizes gaps, and hands the board a pack with links.', where: 'Zero-downtime migration and cutover practice at Ford and in Texas.', uses: 'Content workflow releases, platform upgrades, AI feature launches.', examples: 'Zero-downtime F5 BIG-IP cutovers with audit logging (Texas).', deps: 'Evidence stored in tools rather than inboxes.', inter: 'Gate between delivery and operationalization.', when: 'Every release once tools are in place.', future: 'Continuous readiness rather than a pre-release scramble.' } }
+  ],
+
+  CONTROLS: [
+    { id: 'ct-hitl', name: 'Human-in-the-loop approval', risk: 'AI output reaching people or channels without accountable review', layer: 'Approval gate on every AI-produced artifact', fw: 'NIST AI RMF (Manage)',
+      m: { what: 'A named person approves AI output before it is used.', how: 'Approval steps in Workfront or the workflow engine; approver identity and time recorded.', where: 'Ford digests, Texas agentic documentation, campaign workflow.', uses: 'Generated content, summaries, routing decisions.', examples: 'Reviewer approval at every step of 455-document generation (Texas).', deps: 'Reviewers with time allocated.', inter: 'Feeds the audit trail and evaluation.', when: 'Always for external content; risk-based internally.', future: 'Approval of sets and policies rather than single items as confidence grows.' } },
+    { id: 'ct-brand', name: 'Brand, rights & content credentials', risk: 'Off-brand, unlicensed or unlabeled generated content', layer: 'Creation and asset management', fw: 'C2PA Content Credentials',
+      m: { what: 'Controls that keep generated content on-brand, licensed and labeled.', how: 'Brand kits, approved models, rights metadata, content credentials on generated assets.', where: 'AI adoption governance (Humana); campaign-brief agent grounded on brand guidelines.', uses: 'Firefly and GenStudio adoption.', examples: 'Approved-platform standards and guardrails.', deps: 'Brand and legal policy.', inter: 'Inputs to the brand and claims pre-check.', when: 'Before generated content reaches review.', future: 'Provenance checked automatically at publish time.' } },
+    { id: 'ct-eval', name: 'Evaluation gates', risk: 'Quality drift when models or prompts change', layer: 'Before any change to a model, prompt or agent', fw: 'NIST AI RMF (Measure); ISO/IEC 42001',
+      m: { what: 'Tests an AI feature must pass before it changes.', how: 'Evaluation sets, thresholds and regression checks in the release process.', where: 'Humana AI governance (evaluation gates); RAG framework evaluation-gated CI.', uses: 'Every AI pattern on this page.', examples: 'Evaluation gates on every model or prompt change.', deps: 'Representative evaluation data.', inter: 'Required by the AI review board and release board.', when: 'Every change.', future: 'Continuous evaluation in production.' } },
+    { id: 'ct-access', name: 'Access & data boundaries', risk: 'AI tools reading or exposing content they should not', layer: 'Identity, permissions and data-loss prevention', fw: 'Zero Trust (NIST SP 800-207)',
+      m: { what: 'AI features see only what the user is allowed to see.', how: 'Entra ID / SSO, permission-trimmed retrieval, DLP and sensitivity labels.', where: 'Campaign workflow with Entra ID authentication and Purview DLP.', uses: 'Agents over DAM, intake and delivery data.', examples: 'Purview DLP on the production campaign workflow.', deps: 'Clean permission models.', inter: 'Underpins every AI pattern.', when: 'From the first pilot.', future: 'Agent identities with their own scoped permissions.' } },
+    { id: 'ct-audit', name: 'Audit trail & monitoring', risk: 'No record of what AI did, who approved it, and how it performed', layer: 'Logging across workflows and models', fw: 'ISO/IEC 42001; 21 CFR Part 11 where regulated',
+      m: { what: 'A complete, reviewable record of AI activity.', how: 'Logs of inputs, outputs, approvals and outcomes; dashboards for usage and quality.', where: 'Audit logging in Texas and regulated-document workflows.', uses: 'Compliance, incident review, value reporting.', examples: 'Audit logging on automated intake, routing and approvals (Texas).', deps: 'Logging built into workflows.', inter: 'Feeds measurement and the AI review board.', when: 'Always.', future: 'Agent registries with lineage for every action.' } }
+  ],
+
+  EVIDENCE: [
+    { id: 'ev-1', name: 'AI-assisted campaign brief & asset workflow', who: 'Enterprise marketing client · UCS Solutions', line: 'Intake → review → DAM → publish → measure, in production.',
+      m: { what: 'A content supply chain in miniature, delivered to production.', how: 'Microsoft 365 Copilot agent grounded on briefs, brand guidelines and approved assets; Power Automate routing for asset requests, legal and brand review, and AEM / SharePoint DAM check-in and check-out.', where: 'Enterprise marketing client, delivered through UCS Solutions.', uses: 'Campaign briefs, asset requests, reviews, publishing.', examples: 'Logic Apps integration with social publishing platforms.', deps: 'Brand guidelines, approved asset libraries, reviewers.', inter: 'Maps to intake, review, asset management and measurement on this page.', when: 'Taken from prototype to production through architecture and security review.', future: 'The same pattern at enterprise scale on Workfront and AEM Assets.' } },
+    { id: 'ev-2', name: 'EA value delivery & unified onboarding', who: 'Humana · via Kforce · Aug 2026 – present', line: 'Ideation → Support lifecycle from Azure DevOps and Jira, with automated executive decks.',
+      m: { what: 'Portfolio governance and executive reporting built where none existed.', how: 'Value-delivery command center pulling from Azure DevOps and Jira Data Center; xDLC as unified onboarding with ARB/TRB gates.', where: 'Humana Enterprise Architecture.', uses: 'Portfolio review, leadership reporting.', examples: 'Weekly and monthly branded decks and Excel dashboards.', deps: 'Teams working in the tools of record.', inter: 'Maps to governance forums and steering packs on this page.', when: 'Running now.', future: 'Agent-drafted packs with program-lead approval.' } },
+    { id: 'ev-3', name: 'Multi-cloud program control — 239 applications', who: 'Humana · CPCP', line: 'Static Excel reporting replaced with live, drillable Power BI.',
+      m: { what: 'Program control for a large multi-cloud portfolio.', how: 'Distributed semantic layer; cost and chargeback, health, audit and workflow-status views.', where: 'Humana Cloud Program Control Panel.', uses: 'Dependency and status visibility at scale.', examples: '239 applications across Azure, GCP and AWS.', deps: 'Live data connections.', inter: 'Maps to the dashboard and early-warning patterns.', when: 'Running now.', future: 'Early-warning signals from the same data.' } },
+    { id: 'ev-4', name: 'AI-maintained communication hub', who: 'Ford GCP 3.0 · via Wipro · 2026 – present', line: 'Transcripts → agent digests → reviewer approval → owned distribution.',
+      m: { what: 'AI applied to program communication with human approval.', how: 'Teams transcription, agent-drafted digests of decisions, actions, risks and questions, reviewer approval, routing to owned pages and lists.', where: 'Ford GCP 3.0 Modernization Program.', uses: 'Program communications and decision tracking.', examples: 'Prototype, 12-slide pitch deck and automation kit.', deps: 'Program management ownership of distribution.', inter: 'Maps to steering packs and human-in-the-loop controls.', when: 'Proposed and prototyped in 2026.', future: 'Digests that update the RAID log directly after approval.' } },
+    { id: 'ev-5', name: 'Repository modernization & agentic documentation', who: 'State of Texas · via Robert Half · Dec 2024 – present', line: '455 artifacts migrated and generated under reviewer approval and CJIS controls.',
+      m: { what: 'Large content migration plus agentic production in a regulated setting.', how: 'Mega HOPEX → SAP LeanIX migration; FastAPI orchestration, RAG over SharePoint and LeanIX, Microsoft Graph; reviewer approval at every step.', where: 'TXDPS and TXHHS.', uses: 'Architecture documentation at scale.', examples: 'DEADSONHIGAR+ 15-domain structure across 455 documents.', deps: 'CJIS, FedRAMP and TX-RAMP controls.', inter: 'Maps to auto-tagging, human approval and audit controls.', when: 'Running since December 2024.', future: 'Continuous documentation as systems change.' } },
+    { id: 'ev-6', name: 'Architecture governance modernization', who: 'Amazon · Jan 2025 – Feb 2026', line: 'ARB cycle time cut 40% with AI-augmented reporting.',
+      m: { what: 'Faster governance through better data and reporting.', how: 'AI-augmented ARB dashboards, heatmaps and risk scoring; system-of-record rules and stewardship across LeanIX, ServiceNow and Workday.', where: 'Amazon enterprise architecture.', uses: 'Architecture review, portfolio data quality.', examples: '30+ architects coached on repository standards.', deps: 'Integrated sources of record.', inter: 'Maps to the architecture review forum and measurement.', when: 'January 2025 – February 2026.', future: 'Automated conformance checks before human review.' } }
+  ],
+
+  TOPO: {
+    kinds: { pmo: ['Program office', '#38bdf8'], csc: ['Content supply chain stage', '#a78bfa'], aix: ['AI innovation pattern', '#34d399'] },
+    nodes: [
+      { id: 'pmo', label: 'Program office', ring: 0, kind: 'pmo', ref: 'fo-steer' },
+      { id: 'c1', label: 'Intake & planning', ring: 1, kind: 'csc', ref: 'csc-1' },
+      { id: 'c2', label: 'Creation', ring: 1, kind: 'csc', ref: 'csc-2' },
+      { id: 'c3', label: 'Review & approval', ring: 1, kind: 'csc', ref: 'csc-3' },
+      { id: 'c4', label: 'Asset management', ring: 1, kind: 'csc', ref: 'csc-4' },
+      { id: 'c5', label: 'Localization', ring: 1, kind: 'csc', ref: 'csc-5' },
+      { id: 'c6', label: 'Orchestration', ring: 1, kind: 'csc', ref: 'csc-6' },
+      { id: 'c7', label: 'Activation', ring: 1, kind: 'csc', ref: 'csc-7' },
+      { id: 'c8', label: 'Measurement', ring: 1, kind: 'csc', ref: 'csc-8' },
+      { id: 'a1', label: 'Steering packs', ring: 2, kind: 'aix', ref: 'aix-1' },
+      { id: 'a2', label: 'Intake triage', ring: 2, kind: 'aix', ref: 'aix-2' },
+      { id: 'a3', label: 'Early warning', ring: 2, kind: 'aix', ref: 'aix-3' },
+      { id: 'a4', label: 'Auto-tagging', ring: 2, kind: 'aix', ref: 'aix-4' },
+      { id: 'a5', label: 'Brand pre-check', ring: 2, kind: 'aix', ref: 'aix-5' },
+      { id: 'a6', label: 'Release readiness', ring: 2, kind: 'aix', ref: 'aix-6' }
+    ],
+    links: [
+      ['pmo', 'c1'], ['pmo', 'c3'], ['pmo', 'c8'], ['pmo', 'a1'], ['pmo', 'a3'],
+      ['c1', 'c2'], ['c2', 'c3'], ['c3', 'c4'], ['c4', 'c5'], ['c5', 'c6'], ['c6', 'c7'], ['c7', 'c8'], ['c8', 'c1'],
+      ['a2', 'c1'], ['a5', 'c3'], ['a4', 'c4'], ['a6', 'c7'], ['a1', 'c8'], ['a3', 'c6']
+    ]
+  },
+
+  /* Illustrative sample of how the program would be reported — not client data. */
+  DASH: {
+    workstreams: ['Intake & planning', 'Creation & GenAI', 'Review & approval', 'Assets & localization', 'Activation', 'AI pilots'],
+    onTrack: [7, 4, 5, 6, 5, 3], atRisk: [1, 3, 2, 1, 2, 2], offTrack: [0, 1, 1, 0, 0, 1],
+    quarters: ['Q1', 'Q2', 'Q3', 'Q4'], cycleTarget: [10, 20, 30, 40], cycleActual: [8, 19, 27, null],
+    raid: [['Risks', 14], ['Assumptions', 9], ['Issues', 6], ['Dependencies', 17]]
+  },
+
+  PLAN: [
+    ['Days 1–30', 'Listen, map and baseline', ['Meet sponsors and workstream leads across business, product, engineering, marketing and professional services', 'Map the current content supply chain and AI initiatives end to end, with where work and data live', 'Capture baselines: cycle time, review rounds, reuse, on-time launches', 'Draft the charter, value hypotheses and decision rights for sponsor review']],
+    ['Days 31–60', 'Govern and sequence', ['Seat the steering, operating and AI review forums with agreed cadence and packs', 'Publish the integrated roadmap with dependencies and capacity', 'Stand up the program dashboard from Jira, Workfront and delivery data', 'Select two low-risk AI pilots (intake triage, steering packs) with controls and success measures']],
+    ['Days 61–90', 'Deliver and prove value', ['Run the first quarterly value checkpoint with the sponsor', 'Show first measurable movement against baselines and the AI pilot results', 'Recommend scale-up, change or stop for each pilot through the AI review board', 'Hand repeatable practices — templates, playbooks, cadences — to the teams that will own them']]
+  ],
+
+  CHECKLIST: [
+    ['Mandate', ['Executive sponsor named', 'Charter with measurable outcomes approved', 'Scope boundaries agreed (CSC, AIX, modernization)', 'Budget and funding route confirmed']],
+    ['Governance', ['Steering committee seated', 'Operating committee seated', 'Decision rights (RACI) published', 'Escalation thresholds agreed']],
+    ['Delivery', ['Workstreams and owners named', 'Integrated roadmap published', 'Dependency map in the tools of record', 'Capacity plan confirmed']],
+    ['Data & tools', ['Jira / Workfront structure aligned to workstreams', 'Program dashboard live', 'RAID log live', 'Baselines captured']],
+    ['AI', ['AI review board seated', 'Risk tiering agreed', 'Evaluation and approval gates defined', 'First pilots selected']],
+    ['Change & value', ['Stakeholder and communication plan', 'Training and playbook plan', 'Benefits register', 'First value checkpoint scheduled']]
+  ],
+
+  QA: [
+    ['Which outcome would make the first six months a success for the sponsor?', 'It sets the charter and the first value checkpoint, and tells me which baselines to capture in month one.'],
+    ['Where does the content supply chain lose the most time today — intake, review, asset management or activation?', 'It shows where to aim the first improvements and the first AI pilots.'],
+    ['How far along are Workfront, AEM, GenStudio and Firefly adoption, and who owns each platform?', 'Platform maturity and ownership decide what the program sequences and who sits in which forum.'],
+    ['What does the AI Innovation (AIX) team already have in flight, and how are pilots approved?', 'It avoids duplicating work and shows whether an AI review board exists or needs to be built.'],
+    ['Which forums exist today, and which decisions are slow?', 'Slow decisions usually point to unclear decision rights, the first thing I would fix.'],
+    ['How do professional services and marketing engage with the program?', 'Both shape demand and adoption; their role decides intake design and the operating cadence.']
+  ],
+
+  SOURCES: [
+    ['Adobe — Content supply chain solution', 'https://business.adobe.com/ie/solutions/content-supply-chain.html'],
+    ['Adobe Experience League — Content supply chain', 'https://experienceleague.adobe.com/docs/integrations-learn/experience-cloud/solution-categories/content-supply-chain.html?lang=en'],
+    ['Adobe — GenStudio', 'https://business.adobe.com/uk/products/genstudio'],
+    ['Adobe Experience League — GenStudio for Performance Marketing documentation', 'https://experienceleague.adobe.com/en/docs/genstudio-for-performance-marketing'],
+    ['Adobe Experience League — Demystifying the Content Supply Chain and Adobe GenStudio', 'https://experienceleague.adobe.com/en/on-demand-events/csc-gen-studio'],
+    ['NIST — AI Risk Management Framework', 'https://www.nist.gov/itl/ai-risk-management-framework'],
+    ['C2PA — Content Credentials specification', 'https://c2pa.org']
+  ]
+};
+</script>
+<script>
+/* UCS Command Center runtime — theme, nav, KPIs, 9-section modals, charts, program dashboard, checklist, 3D map. */
+(function () {
+  'use strict';
+
+  var CC = window.CC;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var THEME_KEY = 'ucs-tpm-cc-theme';
+  var CHK_KEY = 'ucs-tpm-cc-checklist';
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* private mode or blocked */ } }
+  };
+  function bindOpen(el, fn) {
+    el.addEventListener('click', fn);
+    el.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fn(ev); }
+    });
+  }
+
+  /* ------------------------------------------------------------------ modal */
+  var SECTION_DEFS = [
+    ['what', 'What it is'], ['how', 'How it works'], ['where', 'Where used'], ['uses', 'Use cases'], ['examples', 'Examples'],
+    ['deps', 'Dependencies'], ['inter', 'Interdependencies'], ['when', 'When to use'], ['future', 'Future thinking']
+  ];
+  var lastFocus = null;
+  var back = $('#modalBack');
+
+  function openModal(o) {
+    lastFocus = document.activeElement;
+    $('#modalKicker').textContent = o.kicker || '';
+    $('#modalTitle').textContent = o.title || '';
+    $('#modalSub').textContent = o.sub || '';
+    var toc = '';
+    var body = '';
+    SECTION_DEFS.forEach(function (d, i) {
+      var v = o.sections && o.sections[d[0]];
+      toc += '<a href="#msec-' + d[0] + '" data-target="msec-' + d[0] + '">' + (i + 1) + ' · ' + d[1] + '</a>';
+      body += '<div class="msec' + (v ? '' : ' na') + '" id="msec-' + d[0] + '"><h4>' + (i + 1) + ' · ' + d[1] + '</h4><p>' +
+        esc(v || 'Not applicable for this layer.') + '</p></div>';
+    });
+    $('#modalToc').innerHTML = toc;
+    $('#modalBody').innerHTML = body;
+    back.classList.add('open');
+    back.setAttribute('aria-hidden', 'false');
+    back.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    $('#modalClose').focus();
+  }
+  function closeModal() {
+    if (!back.classList.contains('open')) { return; }
+    back.classList.remove('open');
+    back.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+  }
+  $('#modalClose').addEventListener('click', closeModal);
+  back.addEventListener('mousedown', function (ev) { if (ev.target === back) { closeModal(); } });
+  $('#modalToc').addEventListener('click', function (ev) {
+    var a = ev.target.closest('a[data-target]');
+    if (!a) { return; }
+    ev.preventDefault();
+    var t = document.getElementById(a.getAttribute('data-target'));
+    if (t) { t.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (!back.classList.contains('open')) { return; }
+    if (ev.key === 'Escape') { closeModal(); return; }
+    if (ev.key === 'Tab') {
+      var f = $$('a[href], button:not([disabled])', $('#modal'));
+      if (!f.length) { return; }
+      var first = f[0];
+      var last = f[f.length - 1];
+      if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* registry so any element (tile, row, 3D node) can open a detail by id */
+  var REG = {};
+  function register(id, kicker, title, sub, m) {
+    REG[id] = function () { openModal({ kicker: kicker, title: title, sub: sub, sections: m }); };
+    return REG[id];
+  }
+  window.UCS = { openModal: openModal, closeModal: closeModal, open: function (id) { if (REG[id]) { REG[id](); } } };
+
+  /* ------------------------------------------------------------------ theme */
+  var themeListeners = [];
+  function currentTheme() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function paintThemeBtn() { $('#themeBtn').textContent = currentTheme() === 'dark' ? '☾ Dark' : '☀ Light'; }
+  $('#themeBtn').addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    store.set(THEME_KEY, next);
+    paintThemeBtn();
+    themeListeners.forEach(function (fn) { fn(next); });
+  });
+  paintThemeBtn();
+
+  /* ------------------------------------------------------------------ nav */
+  var NAV = [
+    ['Overview', [['overview', 'Role and fit'], ['crosswalk', 'Job-description crosswalk']]],
+    ['Program leadership', [['lifecycle', 'Operating model'], ['governance', 'Governance forums'], ['dashboard', 'Program dashboard']]],
+    ['Content Supply Chain', [['csc', 'Stages and controls'], ['map', '3D program map']]],
+    ['AI Innovation', [['aix', 'AI patterns for delivery'], ['controls', 'AI controls']]],
+    ['Proof and plan', [['evidence', 'Evidence'], ['plan', 'First 90 days'], ['checklist', 'Mobilization checklist'], ['questions', 'Questions I would bring'], ['sources', 'Sources and method']]]
+  ];
+  (function buildNav() {
+    var nav = $('#nav');
+    var html = '';
+    NAV.forEach(function (g, gi) {
+      html += '<div class="nav-group" aria-expanded="true"><button type="button" aria-controls="navg' + gi + '">' + esc(g[0]) + '</button><div class="nav-items" id="navg' + gi + '">';
+      g[1].forEach(function (it) {
+        html += '<a href="#' + it[0] + '" data-sec="' + it[0] + '"><span class="nav-dot"></span>' + esc(it[1]) + '</a>';
+      });
+      html += '</div></div>';
+    });
+    nav.innerHTML = html;
+    $$('.nav-group > button', nav).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var g = b.parentNode;
+        g.setAttribute('aria-expanded', g.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+      });
+    });
+    function setDrawer(open) {
+      document.body.classList.toggle('nav-open', open);
+      $('#navToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    $('#navToggle').addEventListener('click', function () { setDrawer(!document.body.classList.contains('nav-open')); });
+    $('#scrim').addEventListener('click', function () { setDrawer(false); });
+    nav.addEventListener('click', function (ev) { if (ev.target.closest('a')) { setDrawer(false); } });
+
+    var links = {};
+    $$('a[data-sec]', nav).forEach(function (a) { links[a.getAttribute('data-sec')] = a; });
+    function activate(id) {
+      Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+      if (links[id]) { links[id].closest('.nav-group').setAttribute('aria-expanded', 'true'); }
+    }
+    if ('IntersectionObserver' in window) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { activate(e.target.id); } });
+      }, { rootMargin: '-18% 0px -72% 0px', threshold: 0 });
+      Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) { spy.observe(s); } });
+    }
+    activate('overview');
+  })();
+
+  /* ------------------------------------------------------------------ KPIs */
+  var TOTAL = CC.REQS.length;
+  var PARTIAL = CC.REQS.filter(function (r) { return r[4] === 'partial'; }).length;
+  (function buildKpis() {
+    var K = [
+      { n: 30, suf: '+ yrs', label: 'Program and transformation leadership', sub: 'UCS Solutions, since 1993' },
+      { n: 400, suf: '+', label: 'Consulting and SI engagements', sub: 'Healthcare, government, finance, retail' },
+      { n: TOTAL, suf: '/' + TOTAL, label: 'Job-description lines mapped', sub: (TOTAL - PARTIAL) + ' fully · ' + PARTIAL + ' partly', pct: Math.round((TOTAL - PARTIAL) / TOTAL * 100) },
+      { n: 7, suf: '', label: 'Adobe certifications', sub: 'AEM Sites · AEM Assets · Workfront' },
+      { n: CC.CSC.length, suf: ' stages', label: 'Content supply chain mapped', sub: 'Platform, controls and comparable work', pct: 100 },
+      { n: CC.AIX.length, suf: ' patterns', label: 'AI patterns for delivery', sub: 'Each with a human approval gate', pct: 100 }
+    ];
+    $('#kpis').innerHTML = K.map(function (k) {
+      return '<div class="kpi glass reveal"><div class="kpi-val"><span data-count="' + k.n + '">0</span><small>' + esc(k.suf) + '</small></div>' +
+        '<div class="kpi-label">' + esc(k.label) + '</div><div class="kpi-sub">' + esc(k.sub) + '</div>' +
+        (k.pct === undefined ? '' : '<div class="bar" aria-hidden="true"><i data-pct="' + k.pct + '"></i></div>') + '</div>';
+    }).join('');
+    function finish() {
+      $$('[data-count]').forEach(function (el) { el.textContent = el.getAttribute('data-count'); });
+      $$('.bar > i[data-pct]').forEach(function (el) { el.style.width = el.getAttribute('data-pct') + '%'; });
+    }
+    if (REDUCED) { finish(); return; }
+    $$('[data-count]').forEach(function (el) {
+      var to = +el.getAttribute('data-count');
+      var t0 = null;
+      function frame(ts) {
+        if (t0 === null) { t0 = ts; }
+        var p = Math.min(1, (ts - t0) / 1100);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) { window.requestAnimationFrame(frame); }
+      }
+      window.requestAnimationFrame(frame);
+    });
+    window.setTimeout(function () {
+      $$('.bar > i[data-pct]').forEach(function (el) { el.style.width = el.getAttribute('data-pct') + '%'; });
+    }, 120);
+    window.setTimeout(finish, 1700); /* background tabs do not fire animation frames */
+  })();
+
+  /* ------------------------------------------------------------------ crosswalk */
+  (function buildCrosswalk() {
+    var cat = 'all';
+    var query = '';
+    var tbody = $('#xwTable tbody');
+    var filters = $('#xwFilters');
+    var cats = [['all', 'All sections']].concat(Object.keys(CC.CATS).map(function (k) { return [k, CC.CATS[k]]; }));
+    filters.innerHTML = cats.map(function (c) {
+      var n = c[0] === 'all' ? TOTAL : CC.REQS.filter(function (r) { return r[0] === c[0]; }).length;
+      return '<button type="button" class="fbtn" data-cat="' + c[0] + '" aria-pressed="' + (c[0] === 'all') + '">' + esc(c[1]) + ' · ' + n + '</button>';
+    }).join('');
+    $('#xwCount').textContent = (TOTAL - PARTIAL) + ' of ' + TOTAL + ' fully mapped';
+    $('#xwPartial').textContent = PARTIAL + ' partly';
+    if (!PARTIAL) { $('#xwPartial').hidden = true; }
+
+    CC.REQS.forEach(function (r, i) {
+      var t = CC.CAT_TEMPLATES[r[0]];
+      register('req-' + i, CC.CATS[r[0]], r[1], r[4] === 'partial' ? 'Status: partly mapped — see evidence' : 'Status: mapped to evidence', {
+        what: 'A line from the "' + CC.CATS[r[0]] + '" part of the position overview: ' + r[1],
+        how: r[2], where: r[3], uses: t.uses, examples: t.examples, deps: t.deps, inter: t.inter, when: t.when, future: t.future
+      });
+    });
+
+    function draw() {
+      var q = query.toLowerCase();
+      var html = '';
+      CC.REQS.forEach(function (r, i) {
+        if (cat !== 'all' && r[0] !== cat) { return; }
+        if (q && (r[1] + ' ' + r[2] + ' ' + r[3]).toLowerCase().indexOf(q) === -1) { return; }
+        var part = r[4] === 'partial';
+        html += '<tr class="rowlink" tabindex="0" role="button" data-id="req-' + i + '"><td class="cat">' + esc(CC.CATS[r[0]]) + '</td><td>' + esc(r[1]) +
+          '</td><td class="dim">' + esc(r[2]) + '</td><td><span class="pill ' + (part ? 'warn' : 'ok') + '">' + (part ? 'Partly' : 'Mapped') + '</span></td></tr>';
+      });
+      tbody.innerHTML = html;
+      $('#xwEmpty').hidden = !!html;
+    }
+    filters.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-cat]');
+      if (!b) { return; }
+      cat = b.getAttribute('data-cat');
+      $$('button', filters).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      draw();
+    });
+    $('#xwSearch').addEventListener('input', function (ev) { query = ev.target.value.trim(); draw(); });
+    function rowOpen(ev) {
+      var tr = ev.target.closest('tr[data-id]');
+      if (tr) { window.UCS.open(tr.getAttribute('data-id')); }
+    }
+    tbody.addEventListener('click', rowOpen);
+    tbody.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); rowOpen(ev); }
+    });
+    draw();
+  })();
+
+  /* ------------------------------------------------------------------ tiles */
+  function tile(cls, id, inner) {
+    return '<div class="card clickable ' + cls + '" role="button" tabindex="0" data-open="' + id + '">' + inner + '<span class="more">Open detail →</span></div>';
+  }
+  function wireTiles(root) {
+    $$('[data-open]', root).forEach(function (el) {
+      bindOpen(el, function () { window.UCS.open(el.getAttribute('data-open')); });
+    });
+  }
+
+  (function buildLifecycle() {
+    $('#lifecycleSteps').innerHTML = CC.LIFECYCLE.map(function (s) {
+      register(s.id, 'Program operating model', s.name, s.line, s.m);
+      return '<div class="card step clickable" role="button" tabindex="0" data-open="' + s.id + '"><h3>' + esc(s.name) + '</h3><p>' + esc(s.line) + '</p><span class="more">Open detail →</span></div>';
+    }).join('');
+    wireTiles($('#lifecycleSteps'));
+  })();
+
+  (function buildGovernance() {
+    var tb = $('#govTable tbody');
+    tb.innerHTML = CC.FORUMS.map(function (f) {
+      register(f.id, 'Governance forum', f.name, f.cadence + ' · chaired by ' + f.chair, f.m);
+      return '<tr class="rowlink" tabindex="0" role="button" data-open="' + f.id + '"><td><strong>' + esc(f.name) + '</strong></td><td>' + esc(f.cadence) +
+        '</td><td class="dim">' + esc(f.chair) + '</td><td class="dim">' + esc(f.decides) + '</td></tr>';
+    }).join('');
+    wireTiles(tb);
+  })();
+
+  (function buildCsc() {
+    $('#cscGrid').innerHTML = CC.CSC.map(function (s) {
+      register(s.id, 'Content supply chain · ' + s.plat, s.name, s.line, s.m);
+      return '<div class="card step clickable" role="button" tabindex="0" data-open="' + s.id + '"><h3>' + esc(s.name) + '</h3><span class="plat">' + esc(s.plat) + '</span><p>' + esc(s.line) +
+        '</p><span class="kpi-line">Measure: ' + esc(s.kpi) + '</span><span class="more">Open detail →</span></div>';
+    }).join('');
+    wireTiles($('#cscGrid'));
+  })();
+
+  (function buildControls() {
+    var tb = $('#ctlTable tbody');
+    tb.innerHTML = CC.CONTROLS.map(function (c) {
+      register(c.id, 'AI control', c.name, c.fw, c.m);
+      return '<tr class="rowlink" tabindex="0" role="button" data-open="' + c.id + '"><td><strong>' + esc(c.name) + '</strong></td><td class="dim">' + esc(c.risk) +
+        '</td><td>' + esc(c.layer) + '</td><td class="dim">' + esc(c.fw) + '</td></tr>';
+    }).join('');
+    wireTiles(tb);
+  })();
+
+  (function buildEvidence() {
+    $('#evidenceGrid').innerHTML = CC.EVIDENCE.map(function (e) {
+      register(e.id, 'Evidence', e.name, e.who, e.m);
+      return tile('c4', e.id, '<p class="note">' + esc(e.who) + '</p><h3>' + esc(e.name) + '</h3><p>' + esc(e.line) + '</p>');
+    }).join('');
+    wireTiles($('#evidenceGrid'));
+  })();
+
+  /* ------------------------------------------------------------------ AI patterns */
+  (function buildAix() {
+    var tabs = $('#aixTabs');
+    var detail = $('#aixDetail');
+    CC.AIX.forEach(function (u) { register(u.id, 'AI pattern for delivery', u.name, u.line, u.m); });
+    tabs.innerHTML = CC.AIX.map(function (u, i) {
+      return '<button type="button" class="fbtn" role="tab" data-i="' + i + '" aria-selected="' + (i === 0) + '" aria-pressed="' + (i === 0) + '">' + esc(u.name) + '</button>';
+    }).join('');
+    function show(i) {
+      var u = CC.AIX[i];
+      var flow = u.flow.map(function (n, k) {
+        return (k ? '<span class="flow-arrow" aria-hidden="true">→</span>' : '') + '<div class="flow-node ' + n[2] + '"><b>' + esc(n[0]) + '</b><span>' + esc(n[1]) + '</span></div>';
+      }).join('');
+      detail.innerHTML = '<h3>' + esc(u.name) + '</h3><p class="sec-lede" style="margin-bottom:4px">' + esc(u.line) + '</p>' +
+        '<div class="flow" aria-label="Flow">' + flow + '</div>' +
+        '<div class="grid"><div class="c4"><h4>Building blocks</h4><ul class="tight">' + u.blocks.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="c4"><h4>Controls</h4><ul class="tight">' + u.controls.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="c4"><h4>Techniques</h4><div class="tags">' + u.tech.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
+        '<h4>Success measure</h4><p class="note">' + esc(u.kpi) + '</p></div></div>' +
+        '<p style="margin:12px 0 0"><button type="button" class="btn" data-open="' + u.id + '">Open nine-part detail</button></p>';
+      wireTiles(detail);
+      $$('button', tabs).forEach(function (b, k) {
+        b.setAttribute('aria-selected', k === i ? 'true' : 'false');
+        b.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+      });
+    }
+    tabs.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-i]');
+      if (b) { show(+b.getAttribute('data-i')); }
+    });
+    show(0);
+
+    var head = '<thead><tr><th>Pattern</th>' + CC.TECHNIQUES.map(function (t) { return '<th class="rot">' + esc(t) + '</th>'; }).join('') + '</tr></thead>';
+    var rows = CC.AIX.map(function (u) {
+      return '<tr class="rowlink" tabindex="0" role="button" data-open="' + u.id + '"><td>' + esc(u.name) + '</td>' + CC.TECHNIQUES.map(function (t) {
+        var hit = u.tech.indexOf(t) !== -1;
+        return '<td class="' + (hit ? 'hit' : 'miss') + '">' + (hit ? '✓' : '·') + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    $('#aixMatrix').innerHTML = head + '<tbody>' + rows + '</tbody>';
+    wireTiles($('#aixMatrix'));
+  })();
+
+  /* ------------------------------------------------------------------ charts */
+  var charts = {};
+  function buildCharts() {
+    if (!window.Chart) {
+      $$('.chart-box').forEach(function (b) {
+        b.innerHTML = '<div class="chart-fallback">The chart library did not load (it comes from a CDN). The tables on this page carry the same information.</div>';
+      });
+      return;
+    }
+    Object.keys(charts).forEach(function (k) { charts[k].destroy(); });
+    charts = {};
+    var C = window.Chart;
+    var text = cssVar('--text-dim');
+    var grid = cssVar('--border');
+    var a = cssVar('--accent');
+    var b = cssVar('--accent-2');
+    var c = cssVar('--accent-3');
+    var w = cssVar('--warn');
+    var cr = cssVar('--crit');
+    C.defaults.color = text;
+    C.defaults.borderColor = grid;
+    C.defaults.font.family = 'Inter, system-ui, sans-serif';
+    C.defaults.font.size = 12;
+    var anim = REDUCED ? false : { duration: 900 };
+    var legend = { position: 'bottom', labels: { boxWidth: 12, color: text } };
+    function axis(extra) {
+      var o = { grid: { color: grid }, ticks: { color: text } };
+      Object.keys(extra || {}).forEach(function (k) { o[k] = extra[k]; });
+      return o;
+    }
+
+    var keys = Object.keys(CC.CATS);
+    charts.coverage = new C($('#chartCoverage'), {
+      type: 'bar',
+      data: { labels: keys.map(function (k) { return CC.CATS[k]; }), datasets: [
+        { label: 'Fully mapped', data: keys.map(function (k) { return CC.REQS.filter(function (r) { return r[0] === k && r[4] !== 'partial'; }).length; }), backgroundColor: c, borderRadius: 5 },
+        { label: 'Partly mapped', data: keys.map(function (k) { return CC.REQS.filter(function (r) { return r[0] === k && r[4] === 'partial'; }).length; }), backgroundColor: w, borderRadius: 5 }] },
+      options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: anim, plugins: { legend: legend },
+        scales: { x: axis({ stacked: true, beginAtZero: true, ticks: { color: text, precision: 0 } }), y: axis({ stacked: true, grid: { display: false } }) } }
+    });
+
+    var D = CC.DASH;
+    charts.health = new C($('#chartHealth'), {
+      type: 'bar',
+      data: { labels: D.workstreams, datasets: [
+        { label: 'On track', data: D.onTrack, backgroundColor: c, borderRadius: 4 },
+        { label: 'At risk', data: D.atRisk, backgroundColor: w, borderRadius: 4 },
+        { label: 'Off track', data: D.offTrack, backgroundColor: cr, borderRadius: 4 }] },
+      options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: anim, plugins: { legend: legend },
+        scales: { x: axis({ stacked: true, beginAtZero: true, title: { display: true, text: 'Milestones', color: text }, ticks: { color: text, precision: 0 } }), y: axis({ stacked: true, grid: { display: false } }) } }
+    });
+
+    charts.value = new C($('#chartValue'), {
+      type: 'line',
+      data: { labels: D.quarters, datasets: [
+        { label: 'Target cycle-time reduction (%)', data: D.cycleTarget, borderColor: b, backgroundColor: b, borderDash: [6, 4], tension: 0.25, pointRadius: 3 },
+        { label: 'Actual (%)', data: D.cycleActual, borderColor: a, backgroundColor: a, tension: 0.25, pointRadius: 4, spanGaps: false }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: anim, plugins: { legend: legend },
+        scales: { x: axis({ grid: { display: false } }), y: axis({ beginAtZero: true, max: 50, ticks: { color: text, callback: function (v) { return v + '%'; } } }) } }
+    });
+
+    charts.raid = new C($('#chartRaid'), {
+      type: 'doughnut',
+      data: { labels: D.raid.map(function (x) { return x[0]; }), datasets: [{ data: D.raid.map(function (x) { return x[1]; }), backgroundColor: [cr, b, w, a], borderColor: cssVar('--bg-solid') || grid, borderWidth: 2 }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: anim, cutout: '58%', plugins: { legend: legend } }
+    });
+
+    charts.tech = new C($('#chartTech'), {
+      type: 'bar',
+      data: { labels: CC.TECHNIQUES, datasets: [{ label: 'Patterns using it (of ' + CC.AIX.length + ')',
+        data: CC.TECHNIQUES.map(function (t) { return CC.AIX.filter(function (u) { return u.tech.indexOf(t) !== -1; }).length; }),
+        backgroundColor: b, borderRadius: 5 }] },
+      options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: anim, plugins: { legend: legend },
+        scales: { x: axis({ beginAtZero: true, max: CC.AIX.length, ticks: { color: text, precision: 0 } }), y: axis({ grid: { display: false } }) } }
+    });
+  }
+  buildCharts();
+  themeListeners.push(buildCharts);
+
+  /* ------------------------------------------------------------------ checklist */
+  (function buildChecklist() {
+    var state = {};
+    try { state = JSON.parse(store.get(CHK_KEY) || '{}') || {}; } catch (e) { state = {}; }
+    var grid = $('#chkGrid');
+    var total = 0;
+    grid.innerHTML = CC.CHECKLIST.map(function (g, gi) {
+      return '<div class="card c4 chk-group"><h3>' + esc(g[0]) + '</h3>' + g[1].map(function (it, ii) {
+        total += 1;
+        var key = gi + '-' + ii;
+        return '<label class="chk-item' + (state[key] ? ' done' : '') + '"><input type="checkbox" data-key="' + key + '"' + (state[key] ? ' checked' : '') + '><span>' + esc(it) + '</span></label>';
+      }).join('') + '</div>';
+    }).join('');
+    function paint() {
+      var done = $$('input:checked', grid).length;
+      var pill = $('#chkPill');
+      pill.textContent = done + ' of ' + total + ' complete';
+      pill.className = 'pill ' + (done === total ? 'ok' : (done ? 'warn' : 'idle'));
+      $('#chkBar').style.width = Math.round(done / total * 100) + '%';
+    }
+    grid.addEventListener('change', function (ev) {
+      var cb = ev.target;
+      if (!cb.matches('input[data-key]')) { return; }
+      state[cb.getAttribute('data-key')] = cb.checked;
+      cb.parentNode.classList.toggle('done', cb.checked);
+      store.set(CHK_KEY, JSON.stringify(state));
+      paint();
+    });
+    $('#chkReset').addEventListener('click', function () {
+      state = {};
+      store.set(CHK_KEY, '{}');
+      $$('input', grid).forEach(function (cb) { cb.checked = false; cb.parentNode.classList.remove('done'); });
+      $('#chkMsg').textContent = 'Cleared.';
+      paint();
+    });
+    $('#chkCopy').addEventListener('click', function () {
+      var md = '# Program mobilization checklist\n\n' + CC.CHECKLIST.map(function (g, gi) {
+        return '## ' + g[0] + '\n' + g[1].map(function (it, ii) { return '- [' + (state[gi + '-' + ii] ? 'x' : ' ') + '] ' + it; }).join('\n');
+      }).join('\n\n') + '\n';
+      var msg = $('#chkMsg');
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = md;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        msg.textContent = ok ? 'Copied as Markdown.' : 'Copy is blocked in this browser.';
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(md).then(function () { msg.textContent = 'Copied as Markdown.'; }, fallback);
+      } else { fallback(); }
+    });
+    paint();
+  })();
+
+  /* ------------------------------------------------------------------ plan, questions, sources */
+  $('#planGrid').innerHTML = CC.PLAN.map(function (p) {
+    return '<div class="card"><div class="sec-kicker">' + esc(p[0]) + '</div><h3 style="margin-top:4px">' + esc(p[1]) + '</h3><ul class="tight">' +
+      p[2].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+  }).join('');
+  $('#qaList').innerHTML = CC.QA.map(function (q) {
+    return '<details class="qa"><summary>' + esc(q[0]) + '</summary><div class="qa-body">Why I would ask: ' + esc(q[1]) + '</div></details>';
+  }).join('');
+  $('#srcList').innerHTML = CC.SOURCES.map(function (s) {
+    return '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + '</a></li>';
+  }).join('');
+
+  /* ------------------------------------------------------------------ 3D topology (Three.js r128) */
+  (function buildTopology() {
+    var host = $('#topo');
+    var T = CC.TOPO;
+    $('#topoLegend').innerHTML = Object.keys(T.kinds).map(function (k) {
+      return '<span><i style="background:' + T.kinds[k][1] + '"></i>' + esc(T.kinds[k][0]) + '</span>';
+    }).join('');
+
+    function fallback() {
+      host.style.height = 'auto';
+      host.style.cursor = 'default';
+      host.innerHTML = '<div style="padding:16px"><p class="note">The 3D map needs WebGL and the Three.js CDN. The same nodes are listed here.</p><div class="tags">' +
+        T.nodes.map(function (n) {
+          return '<span class="tag clickable" style="width:auto;display:inline-block" role="button" tabindex="0" data-open="' + n.ref + '">' + esc(n.label) + '</span>';
+        }).join('') + '</div></div>';
+      wireTiles(host);
+    }
+    if (!window.THREE) { fallback(); return; }
+    var THREE = window.THREE;
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { fallback(); return; }
+    if (!renderer.getContext()) { fallback(); return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    host.insertBefore(renderer.domElement, host.firstChild);
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    var CAM = new THREE.Vector3(0, 9.4, 11.6);
+    camera.position.copy(CAM);
+    camera.lookAt(0, -1.3, 0);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+    var sun = new THREE.DirectionalLight(0xffffff, 0.75);
+    sun.position.set(4, 8, 6);
+    scene.add(sun);
+    var group = new THREE.Group();
+    scene.add(group);
+
+    var radii = [0, 3.0, 5.6];
+    var heights = [2.2, 0.3, -0.6];
+    var sizes = [0.56, 0.42, 0.34];
+    var byRing = {};
+    T.nodes.forEach(function (n) { (byRing[n.ring] = byRing[n.ring] || []).push(n); });
+    var pos = {};
+    var meshes = [];
+    var labels = [];
+    Object.keys(byRing).forEach(function (r) {
+      byRing[r].forEach(function (n, i) {
+        var ang = (i / byRing[r].length) * Math.PI * 2 + (+r === 2 ? 0.35 : 0.9);
+        pos[n.id] = new THREE.Vector3(Math.cos(ang) * radii[r], heights[r], Math.sin(ang) * radii[r]);
+        var col = new THREE.Color(T.kinds[n.kind][1]);
+        var mesh = new THREE.Mesh(new THREE.SphereGeometry(sizes[r], 28, 20),
+          new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.32, roughness: 0.38, metalness: 0.15 }));
+        mesh.position.copy(pos[n.id]);
+        mesh.userData = n;
+        group.add(mesh);
+        meshes.push(mesh);
+        var lab = document.createElement('div');
+        lab.className = 'topo-label';
+        lab.textContent = n.label;
+        host.appendChild(lab);
+        labels.push([lab, mesh]);
+      });
+    });
+    var lineMat = new THREE.LineBasicMaterial({ color: new THREE.Color(cssVar('--text-faint') || '#7f8db0'), transparent: true, opacity: 0.55 });
+    T.links.forEach(function (l) {
+      group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([pos[l[0]], pos[l[1]]]), lineMat));
+    });
+    var ringMat = new THREE.LineBasicMaterial({ color: new THREE.Color(cssVar('--text-faint') || '#7f8db0'), transparent: true, opacity: 0.22 });
+    [1, 2].forEach(function (r) {
+      var pts = [];
+      for (var k = 0; k <= 96; k += 1) {
+        var t = (k / 96) * Math.PI * 2;
+        pts.push(new THREE.Vector3(Math.cos(t) * radii[r], heights[r], Math.sin(t) * radii[r]));
+      }
+      group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), ringMat));
+    });
+    themeListeners.push(function () {
+      lineMat.color.set(cssVar('--text-faint') || '#7f8db0');
+      ringMat.color.set(cssVar('--text-faint') || '#7f8db0');
+    });
+
+    var W = 0;
+    var H = 0;
+    var v = new THREE.Vector3();
+    var ready = false;
+    function resize() {
+      W = host.clientWidth;
+      H = host.clientHeight;
+      if (!W || !H) { return; }
+      renderer.setSize(W, H, false);
+      camera.aspect = W / H;
+      camera.position.copy(CAM).multiplyScalar(W < 560 ? 1.6 : (W < 900 ? 1.2 : 1));
+      camera.lookAt(0, -1.3, 0);
+      camera.updateProjectionMatrix();
+      if (ready && REDUCED) { draw(); }
+    }
+    resize();
+    if ('ResizeObserver' in window) { new ResizeObserver(resize).observe(host); } else { window.addEventListener('resize', resize); }
+
+    function draw() {
+      renderer.render(scene, camera);
+      labels.forEach(function (pair) {
+        pair[1].getWorldPosition(v);
+        var far = camera.position.distanceTo(v) > camera.position.length() + 1.2;
+        v.project(camera);
+        pair[0].style.left = ((v.x * 0.5 + 0.5) * W) + 'px';
+        pair[0].style.top = ((-v.y * 0.5 + 0.5) * H) + 'px';
+        pair[0].style.zIndex = String(Math.round((1 - v.z) * 1000));
+        pair[0].style.opacity = far ? (W < 560 ? '0' : '0.5') : '0.96';
+      });
+    }
+
+    var dragging = false;
+    var moved = 0;
+    var px = 0;
+    var py = 0;
+    var visible = true;
+    host.addEventListener('pointerdown', function (ev) {
+      dragging = true; moved = 0; px = ev.clientX; py = ev.clientY;
+      if (host.setPointerCapture) { try { host.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ } }
+    });
+    host.addEventListener('pointermove', function (ev) {
+      if (!dragging) { return; }
+      var dx = ev.clientX - px;
+      var dy = ev.clientY - py;
+      moved += Math.abs(dx) + Math.abs(dy);
+      group.rotation.y += dx * 0.008;
+      group.rotation.x = Math.max(-0.55, Math.min(0.45, group.rotation.x + dy * 0.005));
+      px = ev.clientX; py = ev.clientY;
+      if (REDUCED) { draw(); }
+    });
+    var ray = new THREE.Raycaster();
+    var ptr = new THREE.Vector2();
+    function pick(ev) {
+      var r = renderer.domElement.getBoundingClientRect();
+      ptr.x = ((ev.clientX - r.left) / r.width) * 2 - 1;
+      ptr.y = -((ev.clientY - r.top) / r.height) * 2 + 1;
+      ray.setFromCamera(ptr, camera);
+      var hit = ray.intersectObjects(meshes, false)[0];
+      return hit ? hit.object.userData : null;
+    }
+    host.addEventListener('pointerup', function (ev) {
+      var wasDrag = moved > 6;
+      dragging = false;
+      if (wasDrag) { return; }
+      var n = pick(ev);
+      if (n) { window.UCS.open(n.ref); }
+    });
+    host.addEventListener('pointerleave', function () { dragging = false; });
+    host.addEventListener('pointercancel', function () { dragging = false; });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.02 }).observe(host);
+    }
+    function loop() {
+      if (visible && W && H) {
+        if (!dragging && !REDUCED && !back.classList.contains('open')) { group.rotation.y += 0.0022; }
+        draw();
+      }
+      window.requestAnimationFrame(loop);
+    }
+    ready = true;
+    if (REDUCED) { draw(); themeListeners.push(draw); } else { loop(); }
+    window.UCS.topology = { nodes: T.nodes.length, links: T.links.length, renderer: 'webgl' };
+  })();
+
+  /* ------------------------------------------------------------------ mount reveal */
+  (function reveal() {
+    var els = $$('.reveal');
+    function showAll() { els.forEach(function (e) { e.classList.add('in'); }); }
+    if (REDUCED || !('IntersectionObserver' in window)) { showAll(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.02 });
+    els.forEach(function (e, i) { e.style.transitionDelay = Math.min(i, 6) * 40 + 'ms'; io.observe(e); });
+    window.setTimeout(showAll, 2600);
+  })();
+})();
+</script>
+</body>
+</html>

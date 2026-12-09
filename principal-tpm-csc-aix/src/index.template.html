@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Principal Technical Program Manager (Enterprise Transformation, Content Supply Chain &amp; AI Innovation) — role crosswalk, program operating model, governance, content supply chain map, AI patterns for delivery and first 90 days. Kenneth P. Barnes.">
+<meta name="author" content="Kenneth P. Barnes · UCS Solutions">
+<title>Principal TPM · Enterprise Transformation, Content Supply Chain &amp; AI Innovation · Command Center {{VERSION}}</title>
+<script>
+/* no-flash theme bootstrap */
+(function () {
+  try {
+    var t = localStorage.getItem('ucs-tpm-cc-theme');
+    if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+  } catch (e) { /* storage unavailable: keep default dark */ }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER BAND ===================== -->
+<header class="hdr" role="banner">
+  <button class="hdr-burger" id="navToggle" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">☰</button>
+  <div class="hdr-mark" aria-hidden="true">UCS</div>
+  <div class="hdr-titles">
+    <div class="hdr-client">Robert Half client · San Jose, CA<span class="wide"> · Principal Technical Program Manager</span></div>
+    <h1 class="hdr-title">Enterprise Transformation, Content Supply Chain &amp; AI Innovation — Command Center</h1>
+  </div>
+  <div class="hdr-meta">
+    <span class="chip ver" id="verChip">{{VERSION}}</span>
+    <span class="chip date">{{DATE}}</span>
+    <span class="chip opt">Kenneth P. Barnes</span>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between dark and light theme">☾ Dark</button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="shell">
+
+  <!-- ===================== LEFT ACCORDION NAV ===================== -->
+  <nav class="nav glass" id="nav" aria-label="Sections"></nav>
+
+  <main id="main">
+
+    <!-- ===================== KPI ROW ===================== -->
+    <div class="kpis" id="kpis" aria-label="Headline metrics"></div>
+
+    <!-- ===================== OVERVIEW ===================== -->
+    <section class="panel glass reveal" id="overview">
+      <div class="sec-head"><span class="sec-kicker">Overview</span><h2>The role, the candidate and the fit</h2></div>
+      <p class="sec-lede">A working view of the <strong>Principal Technical Program Manager (Enterprise Transformation, Content Supply Chain &amp; AI Innovation)</strong> role against the candidate, Kenneth P. Barnes: how he would run the program, where the content supply chain and AI innovation work fit, and the evidence behind each claim. Select any tile, row or 3D node for a nine-part detail.</p>
+      <div class="grid">
+        <div class="card c4">
+          <h3>What the role asks</h3>
+          <ul class="tight">
+            <li>Lead cross-functional programs from inception to value realization</li>
+            <li>Build governance, operating models and executive reporting</li>
+            <li>Align business, product, engineering, marketing and professional services</li>
+            <li>Content Supply Chain (CSC) and AI Innovation (AIX) on the Adobe stack</li>
+            <li>Use AI and automation to make delivery itself more effective</li>
+          </ul>
+        </div>
+        <div class="card c4">
+          <h3>What the candidate brings</h3>
+          <ul class="tight">
+            <li>30+ years and 400+ engagements; PMP, PgMP, SAFe, Six Sigma Black Belt</li>
+            <li>Seven Adobe certifications across AEM Sites, AEM Assets and Workfront</li>
+            <li>Governance and automated executive reporting built at Humana and Amazon</li>
+            <li>Agentic workflows with human approval at Ford and the State of Texas</li>
+            <li>A content career that began in online production at Encyclopedia Britannica</li>
+          </ul>
+        </div>
+        <div class="card c4">
+          <h3>How to read this page</h3>
+          <ul class="tight">
+            <li><strong>Crosswalk</strong> — every line of the position overview, with evidence</li>
+            <li><strong>Program leadership</strong> — operating model, forums and a sample dashboard</li>
+            <li><strong>Content Supply Chain</strong> — eight stages with platforms and controls</li>
+            <li><strong>AI Innovation</strong> — six AI patterns for delivery, with controls</li>
+            <li><strong>Proof and plan</strong> — evidence, first 90 days and questions</li>
+          </ul>
+          <p class="note" style="margin-top:10px">Evidence comes from the candidate resume. Dashboard figures are an illustrative sample of how the program would be reported, not client data.</p>
+        </div>
+        <div class="card c12">
+          <h3>Position-overview lines by section</h3>
+          <div class="chart-box"><canvas id="chartCoverage" aria-label="Bar chart of position-overview lines mapped per section" role="img"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CROSSWALK ===================== -->
+    <section class="panel glass reveal" id="crosswalk">
+      <div class="sec-head"><span class="sec-kicker">Role fit</span><h2>Job-description crosswalk</h2><span class="pill ok" id="xwCount"></span><span class="pill warn" id="xwPartial"></span></div>
+      <p class="sec-lede">All 23 lines of the position overview, each with the evidence that answers it and where it appears on the resume. Two lines are marked <strong>Partly</strong>: Smartsheet is not on the resume, and Adobe Experience Platform, GenStudio and Firefly are covered by governance and integration work rather than hands-on delivery.</p>
+      <div class="filters" id="xwFilters" role="group" aria-label="Filter by section"></div>
+      <div class="filters"><input class="search" id="xwSearch" type="search" placeholder="Search requirements and evidence…" aria-label="Search requirements and evidence"></div>
+      <div class="tbl-wrap"><table class="tbl stack" id="xwTable"><thead><tr><th style="width:15%">Section</th><th style="width:34%">Position-overview line</th><th>Evidence</th><th style="width:9%">Status</th></tr></thead><tbody></tbody></table></div>
+      <p class="note" id="xwEmpty" hidden>No lines match that filter.</p>
+    </section>
+
+    <!-- ===================== OPERATING MODEL ===================== -->
+    <section class="panel glass reveal" id="lifecycle">
+      <div class="sec-head"><span class="sec-kicker">Program leadership</span><h2>Program operating model</h2></div>
+      <p class="sec-lede">Six phases from inception to value realization. Each phase has named artifacts, forums and exit criteria; open a phase for the method and where it has been used.</p>
+      <div class="steps" id="lifecycleSteps"></div>
+    </section>
+
+    <!-- ===================== GOVERNANCE ===================== -->
+    <section class="panel glass reveal" id="governance">
+      <div class="sec-head"><span class="sec-kicker">Program leadership</span><h2>Governance forums and cadence</h2></div>
+      <p class="sec-lede">The forums that make a matrixed program decide quickly: who chairs each one, how often it meets, and what it is allowed to decide. Select a forum for its pack, inputs and how AI can prepare it.</p>
+      <div class="tbl-wrap"><table class="tbl stack" id="govTable"><thead><tr><th style="width:26%">Forum</th><th style="width:12%">Cadence</th><th style="width:20%">Chair</th><th>Decides</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section class="panel glass reveal" id="dashboard">
+      <div class="sec-head"><span class="sec-kicker">Program leadership</span><h2>Program dashboard</h2><span class="illus">Illustrative sample</span></div>
+      <p class="sec-lede">How the program would be reported to the steering committee: milestone health by workstream, value realization against target, and the RAID mix. The figures are a sample of the format, not client data; in the role they come straight from Jira, Workfront and the content platforms.</p>
+      <div class="grid">
+        <div class="card c6">
+          <h3>Milestone health by workstream</h3>
+          <div class="chart-box"><canvas id="chartHealth" aria-label="Stacked bar chart of milestone health by workstream, illustrative" role="img"></canvas></div>
+        </div>
+        <div class="card c6">
+          <h3>Content cycle-time reduction — target and actual</h3>
+          <div class="chart-box"><canvas id="chartValue" aria-label="Line chart of cycle-time reduction target and actual by quarter, illustrative" role="img"></canvas></div>
+        </div>
+        <div class="card c5">
+          <h3>RAID mix</h3>
+          <div class="chart-box"><canvas id="chartRaid" aria-label="Doughnut chart of risks, assumptions, issues and dependencies, illustrative" role="img"></canvas></div>
+        </div>
+        <div class="card c7">
+          <h3>What a steering pack carries</h3>
+          <ul class="tight">
+            <li><strong>Outcomes vs plan</strong> — value measures against baselines, not activity counts</li>
+            <li><strong>Milestone health</strong> — by workstream, with the reason behind every amber and red</li>
+            <li><strong>Top risks and dependencies</strong> — owner, date and the decision needed</li>
+            <li><strong>Decisions requested</strong> — options, recommendation and the cost of waiting</li>
+            <li><strong>AI pilots</strong> — results against success measures and the scale / change / stop call</li>
+          </ul>
+          <p class="note">At Humana this pack is generated weekly and monthly from Azure DevOps and Jira data; see Evidence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CSC ===================== -->
+    <section class="panel glass reveal" id="csc">
+      <div class="sec-head"><span class="sec-kicker">Content Supply Chain</span><h2>Eight stages, the platforms behind them, and what gets measured</h2></div>
+      <p class="sec-lede">The content supply chain from request to measurement on the Adobe stack. Each stage names the platform, the measure the program tracks, and — in its detail — the controls and comparable work.</p>
+      <div class="csc" id="cscGrid"></div>
+    </section>
+
+    <!-- ===================== 3D MAP ===================== -->
+    <section class="panel glass reveal" id="map">
+      <div class="sec-head"><span class="sec-kicker">Content Supply Chain × AI Innovation</span><h2>3D program map</h2></div>
+      <p class="sec-lede">The program office at the center, the eight content supply chain stages around it, and the six AI patterns on the outer ring, each linked to the stage it improves. Drag to rotate; select a node for detail.</p>
+      <div class="topo" id="topo" aria-label="3D map of the program office, content supply chain stages and AI patterns"><span class="topo-hint">Drag to rotate · select a node</span></div>
+      <div class="legend" id="topoLegend"></div>
+    </section>
+
+    <!-- ===================== AIX ===================== -->
+    <section class="panel glass reveal" id="aix">
+      <div class="sec-head"><span class="sec-kicker">AI Innovation</span><h2>Six AI patterns that make delivery more effective</h2></div>
+      <p class="sec-lede">Practical uses of AI inside the program and the content supply chain — each with a human approval gate, named controls and a success measure. Choose a pattern to see its flow.</p>
+      <div class="seg" id="aixTabs" role="tablist" aria-label="AI pattern"></div>
+      <div class="grid">
+        <div class="card c12" id="aixDetail"></div>
+        <div class="card c7">
+          <h3>Technique by pattern</h3>
+          <div class="tbl-wrap"><table class="tbl matrix" id="aixMatrix"></table></div>
+        </div>
+        <div class="card c5">
+          <h3>How often each technique is used</h3>
+          <div class="chart-box"><canvas id="chartTech" aria-label="Bar chart of techniques across the six AI patterns" role="img"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTROLS ===================== -->
+    <section class="panel glass reveal" id="controls">
+      <div class="sec-head"><span class="sec-kicker">AI Innovation</span><h2>Human-in-the-loop and AI controls</h2></div>
+      <p class="sec-lede">The controls every AI pattern above runs under, and the framework each one answers to.</p>
+      <div class="tbl-wrap"><table class="tbl stack" id="ctlTable"><thead><tr><th style="width:20%">Control</th><th style="width:30%">Risk addressed</th><th>Where it is enforced</th><th style="width:20%">Reference</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ===================== EVIDENCE ===================== -->
+    <section class="panel glass reveal" id="evidence">
+      <div class="sec-head"><span class="sec-kicker">Proof</span><h2>Evidence from recent programs</h2></div>
+      <p class="sec-lede">Six programs from the resume that show the patterns on this page already working. Select a tile for the detail.</p>
+      <div class="grid" id="evidenceGrid"></div>
+    </section>
+
+    <!-- ===================== PLAN ===================== -->
+    <section class="panel glass reveal" id="plan">
+      <div class="sec-head"><span class="sec-kicker">Proposed</span><h2>First 90 days</h2></div>
+      <p class="sec-lede">A proposed plan for the first three months. It is a starting point for the conversation with the hiring manager, not a commitment made on anyone's behalf.</p>
+      <div class="plan" id="planGrid"></div>
+    </section>
+
+    <!-- ===================== CHECKLIST ===================== -->
+    <section class="panel glass reveal" id="checklist">
+      <div class="sec-head"><span class="sec-kicker">Mobilization</span><h2>Program mobilization checklist</h2><span class="pill idle" id="chkPill">0 of 0</span></div>
+      <p class="sec-lede">What must be true before a transformation program is mobilized. Ticks are kept in this browser only.</p>
+      <div class="bar" style="margin:0 0 16px"><i id="chkBar"></i></div>
+      <div class="grid" id="chkGrid"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+        <button class="btn" id="chkCopy" type="button">Copy as Markdown</button>
+        <button class="btn" id="chkReset" type="button">Clear ticks</button>
+        <span class="note" id="chkMsg" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <!-- ===================== QUESTIONS ===================== -->
+    <section class="panel glass reveal" id="questions">
+      <div class="sec-head"><span class="sec-kicker">Conversation</span><h2>Questions I would bring to the hiring manager</h2></div>
+      <p class="sec-lede">The questions that shape the first 30 days, and why each one matters.</p>
+      <div id="qaList"></div>
+    </section>
+
+    <!-- ===================== SOURCES ===================== -->
+    <section class="panel glass reveal" id="sources">
+      <div class="sec-head"><span class="sec-kicker">Method</span><h2>Sources and method</h2></div>
+      <p class="sec-lede">Position-overview lines are taken from the Robert Half posting (December 2026). Evidence is taken from the candidate resume. Adobe platform descriptions follow the Adobe pages below. Dashboard figures and pattern flows are illustrative; no client data is used.</p>
+      <ul class="tight" id="srcList"></ul>
+      <p class="note" style="margin-top:10px">Company: <a href="https://ucsolutions.com" target="_blank" rel="noopener noreferrer">ucsolutions.com</a> · Open source: <a href="https://github.com/kennyb7322" target="_blank" rel="noopener noreferrer">github.com/kennyb7322</a></p>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===================== DRILL-DOWN MODAL (9-section template) ===================== -->
+<div class="modal-back" id="modalBack" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal" tabindex="-1">
+    <div class="modal-head">
+      <div>
+        <div class="sec-kicker" id="modalKicker"></div>
+        <h3 id="modalTitle"></h3>
+        <div class="modal-sub" id="modalSub"></div>
+      </div>
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close detail">✕</button>
+    </div>
+    <nav class="modal-toc" id="modalToc" aria-label="Detail sections"></nav>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ===================== ATTRIBUTION FOOTER ===================== -->
+<footer class="ucs-footer glass" role="contentinfo">
+  <div>
+    <div class="ucs-credit"><strong>Kenneth P. Barnes</strong> · Founder, CTO &amp; CISO · <strong>UCS Solutions</strong> (Ultimate Computer Solutions, Inc.) · est. 1993</div>
+    <div><a href="mailto:KBarnes@ucsolutions.com">KBarnes@ucsolutions.com</a> · 815-713-4151 · 804-356-5505 · <a href="https://ucsolutions.com" target="_blank" rel="noopener noreferrer">ucsolutions.com</a></div>
+  </div>
+  <div style="text-align:right">
+    <div>Principal TPM · Enterprise Transformation, Content Supply Chain &amp; AI Innovation · <strong>{{VERSION}}</strong></div>
+    <div>{{DATE}} · © UCS Solutions. Prepared for the Robert Half Principal Technical Program Manager role.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/*__DATA__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>
